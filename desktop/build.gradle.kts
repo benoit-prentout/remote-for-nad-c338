@@ -64,13 +64,27 @@ compose.desktop {
             packageVersion = appVersion.get()
             description = "Remote control for the NAD C 338 amplifier"
             modules("jdk.unsupported", "jdk.crypto.ec", "jdk.accessibility") // HTTPS for the update check; screen readers on Windows
+            macOS {
+                bundleID = "io.github.benoit-prentout.nadremote"
+                iconFile = file("icons/icon.icns")
+                minimumSystemVersion = "13.0"
+                appCategory = "public.app-category.music"
+                // macOS asks before an app may reach other devices at home
+                infoPlist { extraKeysRawXml = "<key>NSLocalNetworkUsageDescription</key><string>Finds and controls your amp on your home network.</string>" }
+            }
             windows {
                 iconFile = file("icons/icon.ico")
                 perUserInstall = true // no administrator needed
                 menu = true
                 upgradeUuid = "6f0d3c0e-6a0b-4d0e-9d39-0c338c338a11" // never change it: a new version finds the old one by it
             }
-            linux { packageName = "remote-for-nad-c338"; iconFile = file("icons/icon.png") }
+            linux {
+                packageName = "remote-for-nad-c338"
+                iconFile = file("icons/icon.png")
+                appCategory = "sound"
+                menuGroup = "AudioVideo"
+                shortcut = true
+            }
         }
     }
 }
