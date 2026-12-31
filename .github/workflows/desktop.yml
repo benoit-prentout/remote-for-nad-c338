@@ -57,7 +57,7 @@ jobs:
           java-version: "17"
           cache: gradle
       - name: Tests and disk image
-        run: ./gradlew :desktop:test :desktop:packageDmg --console=plain
+        run: ./gradlew :desktop:test :desktop:packageDmg --console=plain || { cat desktop/build/compose/logs/*/*.txt; exit 1; }
       - name: Install, start, check
         run: |
           mkdir out

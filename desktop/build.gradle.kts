@@ -65,6 +65,7 @@ compose.desktop {
             description = "Remote control for the NAD C 338 amplifier"
             modules("jdk.unsupported", "jdk.crypto.ec", "jdk.accessibility") // HTTPS for the update check; screen readers on Windows
             macOS {
+                packageVersion = appVersion.get().replace(Regex("^0\\."), "1.") // macOS packages cannot start with 0; the app itself shows appVersion
                 bundleID = "io.github.benoit-prentout.nadremote"
                 iconFile = file("icons/icon.icns")
                 minimumSystemVersion = "13.0"
