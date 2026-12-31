@@ -1,8 +1,31 @@
 # Changelog
 
-## Unreleased
+## 0.3.0
 
-**New name: Remote for NAD C 338**, formerly Remote for NAD amps, because the C 338 is the only amp it supports. It installs over 0.2.1 and keeps your settings.
+**The remote now also runs on computers.** Same front panel, same volume limit, free and without ads.
+
+| Your device | File to download |
+|---|---|
+| Android 8 or newer | `Remote-for-NAD-C-338-0.3.0.apk` |
+| Windows 10 or 11 (64-bit) | `Remote-for-NAD-C-338-0.3.0-windows.msi` |
+| Mac with Apple silicon, macOS 13 or newer | `Remote-for-NAD-C-338-0.3.0-mac-arm64.dmg` |
+| Debian, Ubuntu, Mint (64-bit) | `Remote-for-NAD-C-338-0.3.0-linux.deb` |
+| Other Linux (64-bit) | `Remote-for-NAD-C-338-0.3.0-linux.tar.gz`: unpack it, then start `bin/Remote for NAD C 338` |
+
+The Windows app was tested with a real C 338. **The Mac and Linux apps start, but have not been tried with an amp yet:** [tell us how it goes](https://github.com/benoit-prentout/remote-for-nad-c338/issues).
+
+**On a computer**
+
+- Turn the knob with the mouse, use the wheel over it, or the up and down arrow keys. M mutes, Escape leaves the menu.
+- The wheel and a held key raise the volume slowly, so that it never leaps. Turning it down is immediate.
+- The apps are not signed with a paid certificate, so the system warns you the first time:
+  - Windows: **More info**, then **Run anyway**. On some Windows 11 computers, Smart App Control blocks unsigned apps altogether.
+  - Mac: open the app once, then go to System Settings > Privacy & Security and choose **Open Anyway**. Also allow access to the local network, or the amp cannot be found.
+
+**On Android**
+
+- **New name: Remote for NAD C 338**, formerly Remote for NAD amps, because the C 338 is the only amp it supports. It installs over 0.2.1 and keeps your settings.
+- With a keyboard or a mouse: the wheel works over the knob, and the selected button is outlined.
 
 ## 0.2.1
 

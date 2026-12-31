@@ -1,5 +1,5 @@
 name: Release
-# Started by hand from the Actions tab, on main. Builds the version set in app/build.gradle.kts, then waits for the
+# Started by hand from the Actions tab, on main. Builds the version set in gradle.properties for Android and for computers, then waits for the
 # maintainer's approval (environment "release") to sign it and publish it with its section of CHANGELOG.md.
 on:
   workflow_dispatch:
@@ -40,8 +40,11 @@ jobs:
           path: out
           if-no-files-found: error
           retention-days: 7
+  desktop: # unsigned: Windows and macOS warn the user, see README.md
+    if: github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/desktop.yml
   publish:
-    needs: build
+    needs: [build, desktop]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment: release
@@ -56,6 +59,8 @@ jobs:
     steps:
       - name: Unsigned APK
         run: gh run download "$GITHUB_RUN_ID" --name unsigned --dir out
+      - name: Packages for computers
+        run: gh run download "$GITHUB_RUN_ID" --pattern 'desktop-*' --dir desktop
       - name: Sign
         env:
           KEYSTORE: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
@@ -69,9 +74,15 @@ jobs:
           printf %s "$KEYSTORE" | base64 --decode --ignore-garbage > "$RUNNER_TEMP/release.jks"
           "$tools/apksigner" sign --ks "$RUNNER_TEMP/release.jks" --ks-pass env:PASSWORD --out "$apk" out/unsigned.apk
           "$tools/apksigner" verify --print-certs "$apk" | grep "SHA-256 digest: $CERTIFICATE" || { echo "::error::Signed with another key than the published versions"; exit 1; }
-          sha256sum "$apk" > "$apk.sha256"
+          mkdir release
+          mv "$apk" release/
+      - name: Gather
+        run: |
+          name="Remote-for-NAD-C-338-$(cat out/version)"
+          for kind in windows.msi mac-arm64.dmg linux.deb linux.tar.gz; do mv desktop/*/"$name-$kind" release/; done
+          cd release && sha256sum -- * > SHA256SUMS && cat SHA256SUMS
       - name: Publish
         run: |
           version=$(cat out/version)
-          gh release create "v$version" "Remote-for-NAD-C-338-$version.apk" "Remote-for-NAD-C-338-$version.apk.sha256" \
+          gh release create "v$version" release/* \
             --target "$GITHUB_SHA" --title "Remote for NAD C 338 $version" --notes-file out/notes.md

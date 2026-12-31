@@ -20,4 +20,4 @@ body:
     attributes: { label: What works and what does not }
   - type: input
     id: app
-    attributes: { label: App version and phone, placeholder: "0.2.1, Pixel 8, Android 17" }
+    attributes: { label: App version and device, placeholder: "0.3.0, Pixel 8, Android 17 / 0.3.0, Windows 11" }
