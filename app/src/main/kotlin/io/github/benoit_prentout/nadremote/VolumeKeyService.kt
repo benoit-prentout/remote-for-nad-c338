@@ -66,9 +66,10 @@ class VolumeKeyService : Service() {
         val host = prefs.getString("ip", "") ?: ""
         if (host.isBlank()) { stopSelf(); return START_NOT_STICKY }
         client?.stop()
+        startConnLog(this)
         client = NadClient(host, prefs.getInt("port", 30001),
             onState = ::onAmpState, onConnected = { up -> if (!up) volume.reset() },
-            onEvent = { ConnLog.add(this, "[background] $it") }).also { it.start() }
+            onEvent = { ConnLog.add("[background] $it") }).also { it.start() }
         if (session == null) session = MediaSession(this, "NadRemoteVolume").apply {
             setCallback(object : MediaSession.Callback() {}) // required: without a callback Android drops the volume events
             setPlaybackToRemote(provider)

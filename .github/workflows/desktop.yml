@@ -1,0 +1,121 @@
+name: Desktop
+# Builds the app for each kind of computer, installs it there, starts it and checks that it stays open.
+# Each artifact holds the package and a picture of the screen. Called by CI and by Release.
+on:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: gradle
+      - name: Tests and installer
+        run: ./gradlew.bat :protocol:test :desktop:test :desktop:packageMsi --console=plain
+      - name: Install, start, check
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory out | Out-Null
+          $version = (Select-String -Path gradle.properties -Pattern '^appVersion=(.*)$').Matches[0].Groups[1].Value
+          $msi = Get-ChildItem desktop/build/compose/binaries/main/msi/*.msi
+          Copy-Item $msi "out/Remote-for-NAD-C-338-$version-windows.msi"
+          $p = Start-Process msiexec -ArgumentList '/i', "`"$msi`"", '/qn', '/l*v', 'install.log' -Wait -PassThru
+          if ($p.ExitCode -ne 0) { Get-Content install.log -Tail 40; exit 1 }
+          $exe = Get-ChildItem "$env:LOCALAPPDATA" -Recurse -Filter 'Remote for NAD C 338.exe' -ErrorAction SilentlyContinue | Select-Object -First 1
+          Start-Process $exe.FullName
+          Start-Sleep 15
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+          $img = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+          [System.Drawing.Graphics]::FromImage($img).CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size)
+          $img.Save("$PWD/out/screenshot.png")
+          if (-not (Get-Process 'Remote for NAD C 338' -ErrorAction SilentlyContinue)) { Write-Output '::error::The app closed by itself'; exit 1 }
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: desktop-windows
+          path: out
+          retention-days: 14
+  mac:
+    runs-on: macos-15 # Apple silicon
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: gradle
+      - name: Tests and disk image
+        run: ./gradlew :desktop:test :desktop:packageDmg --console=plain || { cat desktop/build/compose/logs/*/*.txt; exit 1; }
+      - name: Install, start, check
+        run: |
+          mkdir out
+          version=$(sed -n 's/^appVersion=//p' gradle.properties)
+          cp desktop/build/compose/binaries/main/dmg/*.dmg "out/Remote-for-NAD-C-338-$version-mac-arm64.dmg"
+          hdiutil attach -nobrowse -mountpoint /tmp/dmg out/*.dmg
+          cp -R "/tmp/dmg/Remote for NAD C 338.app" /Applications/
+          hdiutil detach /tmp/dmg
+          codesign --verify --deep --strict "/Applications/Remote for NAD C 338.app"
+          plutil -p "/Applications/Remote for NAD C 338.app/Contents/Info.plist"
+          open "/Applications/Remote for NAD C 338.app"
+          sleep 15
+          screencapture -x out/screenshot.png || true
+          pgrep -f "Remote for NAD C 338.app" || { echo "::error::The app closed by itself"; exit 1; }
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: desktop-mac
+          path: out
+          retention-days: 14
+  linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: gradle
+      - name: Tests and packages
+        run: ./gradlew :desktop:test :desktop:packageDeb :desktop:createDistributable --console=plain
+      - name: Install, start, check
+        run: |
+          mkdir out
+          version=$(sed -n 's/^appVersion=//p' gradle.properties)
+          desktop/deb.sh desktop/build/compose/binaries/main/deb/*.deb "out/Remote-for-NAD-C-338-$version-linux.deb"
+          tar czf "out/Remote-for-NAD-C-338-$version-linux.tar.gz" -C desktop/build/compose/binaries/main/app --transform 's/^Remote for NAD C 338/remote-for-nad-c338/' "Remote for NAD C 338"
+          sudo apt-get update -q && sudo apt-get install -y -q xvfb imagemagick ./out/*.deb
+          xvfb-run -s '-screen 0 900x1000x24' bash -c '
+            "/opt/remote-for-nad-c338/bin/Remote for NAD C 338" & app=$!
+            sleep 15
+            import -window root out/screenshot.png
+            kill -0 $app || { echo "::error::The app closed by itself"; exit 1; }
+            kill $app'
+      - name: Older systems
+        run: |
+          check='apt-get update -q >/dev/null && apt-get install -y -q /out/*.deb xvfb >/dev/null 2>&1 || exit 1
+            xvfb-run -s "-screen 0 900x1000x24" bash -c "\"/opt/remote-for-nad-c338/bin/Remote for NAD C 338\" & sleep 12; kill \$!"'
+          for system in debian:12 ubuntu:22.04; do
+            echo "== $system"
+            timeout 300 docker run --rm --init -v "$PWD/out:/out:ro" "$system" bash -c "$check" || { echo "::error::Does not install or start on $system"; exit 1; }
+          done
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: desktop-linux
+          path: out
+          retention-days: 14

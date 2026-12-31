@@ -52,7 +52,7 @@ class ScreenshotTest {
                     PanelButton("BLUE", "a", {}, led = LedState.Blue); PanelButton("AMBER", "b", {}, led = LedState.Amber)
                     PanelButton("WHITE", "c", {}, led = LedState.White); PanelButton("MUTE", "d", {}); PanelButton("OFF", "e", {}, enabled = false)
                 }
-                VolumeKnob(-27f, 12f, true, "v", {}, Modifier.size(250.dp))
+                VolumeKnob(-27f, 12f, true, "v", {}, {}, Modifier.size(250.dp))
             }
         }
     }

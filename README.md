@@ -4,7 +4,7 @@
 
 # Remote for NAD C 338
 
-A free, ad-free, open-source Android remote for the **NAD C 338** integrated amplifier, built on the amp's network control port (TCP 30001).
+A free, ad-free, open-source remote for the **NAD C 338** integrated amplifier, for Android, Windows, Mac and Linux, built on the amp's network control port (TCP 30001).
 
 > **Unofficial.** Not affiliated with, endorsed by or sponsored by NAD Electronics or Lenbrook. "NAD" is their trademark, used here only to say which amplifier the app is for.
 
@@ -34,39 +34,58 @@ Formerly *NAD Open Remote*, then *Remote for NAD amps*. Not related to the OpenR
 - Finds the amp on your network by itself (scans Wi-Fi and Ethernet only, no mDNS needed), lists several amps if there are several, or connect by address / URL.
 - Usable with a screen reader: every control says its name and state.
 - Stays connected: keep-alive pings, fast reconnect, connection log (with Wi-Fi strength) to diagnose drops.
-- Phone volume buttons control the amp (app open), optionally also in the background and with the screen off (opt-in; uses a small foreground service and plays an inaudible silent sound so Android routes the buttons).
+- On Android, the phone's volume buttons control the amp (app open), optionally also in the background and with the screen off (opt-in; uses a small foreground service and plays an inaudible silent sound so Android routes the buttons).
 - Finishes: graphite, pure black, light, or automatic with the phone. Portrait, landscape and tablets. English and French.
+- On a computer: mouse wheel over the knob, arrow keys for the volume, M to mute. The wheel and a held key raise the volume slowly, so that it never leaps.
 - No ads, no analytics, no accounts. Network traffic: your amp, plus an optional once-a-day check of the GitHub releases page for a newer version (switch in Settings; updates are never installed automatically).
 
 ## Install
 
-Grab the signed APK from the [Releases page](https://github.com/benoit-prentout/remote-for-nad-c338/releases/latest), or build it yourself.
+Everything is on the [Releases page](https://github.com/benoit-prentout/remote-for-nad-c338/releases/latest):
 
-Coming from 0.1.x (*NAD Open Remote*)? This is a separate app: install it, then uninstall the old one.
+| Your device | File | Good to know |
+|---|---|---|
+| Android 8 or newer | `.apk` | Signed. |
+| Windows 10 or 11, 64-bit | `-windows.msi` | Tested with a real C 338. No administrator needed. |
+| Mac with Apple silicon, macOS 13 or newer | `-mac-arm64.dmg` | Not tried with an amp yet. |
+| Debian, Ubuntu, Mint, 64-bit | `-linux.deb` | Not tried with an amp yet. |
+| Other Linux, 64-bit | `-linux.tar.gz` | Not tried with an amp yet. Unpack, then start `bin/Remote for NAD C 338`. |
+
+The apps for computers are not signed with a paid certificate, so the system warns you the first time:
+
+- **Windows:** choose *More info*, then *Run anyway*. On some Windows 11 computers, Smart App Control blocks unsigned apps altogether; do not turn it off just for this app.
+- **Mac:** open the app once, then choose *Open Anyway* in System Settings > Privacy & Security. Allow access to the local network when asked, or the amp cannot be found.
+
+There is no iPhone app: publishing one requires a paid Apple account.
+
+Coming from 0.1.x (*NAD Open Remote*) on Android? This is a separate app: install it, then uninstall the old one.
+
+### Build it yourself
 
 ```bash
 ./gradlew :protocol:test :app:assembleDebug   # needs the Android SDK (platform 37.1); JDK 17 is fetched if missing
+./gradlew :desktop:run                         # the app for computers
 ```
 
 The APK ends up in `app/build/outputs/apk/debug/`.
 
 ### Releasing (maintainer)
 
-Set `versionCode` and `versionName` in `app/build.gradle.kts`, add the matching section to [CHANGELOG.md](CHANGELOG.md) and merge to `main`. Then run **Actions > Release** and approve it: the APK is built, signed and published with those notes. The signing key lives in the secrets of the `release` environment, out of reach of the build itself.
+Set `appVersion` in `gradle.properties` and raise `versionCode` in `app/build.gradle.kts`, add the matching section to [CHANGELOG.md](CHANGELOG.md) and merge to `main`. Then run **Actions > Release** and approve it: the APK and the packages for computers are built, the APK is signed, and all are published with those notes. The signing key lives in the secrets of the `release` environment, out of reach of the build itself.
 
 ## How it works
 
-The amp answers a simple text protocol on TCP port 30001, see [PROTOCOL.md](PROTOCOL.md). The `protocol` module is plain Kotlin (no Android dependency) and has tests against a fake amp; the `app` module is Jetpack Compose with Material 3.
+The amp answers a simple text protocol on TCP port 30001, see [PROTOCOL.md](PROTOCOL.md). The `protocol` module is plain Kotlin (no Android dependency) and has tests against a fake amp; the `app` (Android, Jetpack Compose) and `desktop` (Compose Multiplatform) modules share their screens and connection logic, in `ui/src`.
 
 This is a clean-room implementation: the protocol was observed on a real C 338 and from the amp's own responses. No code or resources from any other app were used.
 
-The web page is built from `site/` (texts in `site/text.json`): run `python3 site/build.py` after a change, never edit `docs/**/index.html` by hand.
+The web page is built from `site/` (texts in `site/text.json`): run `python3 site/build.py` after a change, and after each release, because the pages link to the files of `appVersion`, never edit `docs/**/index.html` by hand.
 
 ## Limits
 
 - The amp has no network playback commands, no Bluetooth visibility control, and ignores writes to `ControlStandby` and `AnalogGain` (shown read-only).
 - Background volume buttons cost a little battery; turn them off in Settings if you do not need them.
-- Android 8.0 (API 26) or newer.
+- Android 8.0 (API 26) or newer. No Mac with an Intel processor, no 32-bit Windows or Linux.
 
 ## License
 

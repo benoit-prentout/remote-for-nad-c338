@@ -42,7 +42,7 @@ class ActivityTest {
     @Test fun updateNoticeSurvivesAReopening() {
         val c = launch(); val amp = c.get().amp; amp.version = "0.2.0"
         prefs.edit().putBoolean("updateCheck", true).putLong("updateAt", System.currentTimeMillis()).commit()
-        c.get().onRelease(Release("v99.0.0", "x"), manual = false)
+        c.get().session.onRelease(Release("v99.0.0", "x"), manual = false)
         assertNotNull(amp.update); c.destroy()
         val again = launch()
         assertEquals("v99.0.0", again.get().amp.update?.tag)
@@ -70,23 +70,23 @@ class ActivityTest {
 
     @Test fun lossShowsAfterTwoAndAHalfSecondsDespiteRetries() {
         val c = launch(); val a = c.get()
-        a.onLink(true); a.onLink(false)
+        a.session.onLink(true); a.session.onLink(false)
         looper().idleFor(Duration.ofMillis(1500)); assertTrue(a.amp.connected)
-        a.onLink(false) // a failed retry
+        a.session.onLink(false) // a failed retry
         looper().idleFor(Duration.ofMillis(1100)); assertFalse(a.amp.connected)
         c.destroy()
     }
 
     @Test fun shortLossStaysInvisible() {
         val c = launch(); val a = c.get()
-        a.onLink(true); a.onLink(false); looper().idleFor(Duration.ofMillis(1500)); a.onLink(true)
+        a.session.onLink(true); a.session.onLink(false); looper().idleFor(Duration.ofMillis(1500)); a.session.onLink(true)
         looper().idleFor(Duration.ofMillis(5000)); assertTrue(a.amp.connected); c.destroy()
     }
 
     @Test fun neverSearchesOffScreen() {
         prefs.edit().putString("ip", "127.0.0.1").putInt("port", 9).commit()
         val c = Robolectric.buildActivity(MainActivity::class.java).create(); val a = c.get()
-        a.onLink(false)
+        a.session.onLink(false)
         assertFalse(a.amp.scanning)
         c.start(); assertTrue(a.amp.scanning); c.destroy()
     }

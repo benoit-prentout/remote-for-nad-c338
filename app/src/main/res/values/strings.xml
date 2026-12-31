@@ -59,7 +59,7 @@
     <string name="on">On</string>
     <string name="off">Off</string>
     <string name="conn_log">Connection log</string>
-    <string name="conn_log_sub">Every connect and drop with its cause and Wi-Fi strength, kept on this phone. Copy it to diagnose a problem.</string>
+    <string name="conn_log_sub">Every connect and drop with its cause and Wi-Fi strength, kept on this device. Copy it to diagnose a problem.</string>
     <string name="log_empty">Nothing logged yet.</string>
     <string name="copy">Copy</string>
     <string name="clear">Clear</string>

@@ -8,7 +8,7 @@ class Calls {
         send = { k, v -> log += "$k=$v" }, raw = { log += "raw $it" }, find = { log += "find" }, connect = { h, p -> log += "connect $h:$p" },
         forget = { log += "forget" }, setLang = { log += "lang $it" }, setMaxVolume = { log += "max $it" },
         setVolKeys = { log += "volKeys $it" }, setBgKeys = { log += "bgKeys $it" }, setUpdateCheck = { log += "updateCheck $it" },
-        checkNow = { log += "checkNow" }, dismissUpdate = { log += "dismiss" }, open = { log += "open $it" },
+        checkNow = { log += "checkNow" }, dismissUpdate = { log += "dismiss" }, open = { log += "open $it" }, copy = { log += "copy $it" },
     )
 }
 

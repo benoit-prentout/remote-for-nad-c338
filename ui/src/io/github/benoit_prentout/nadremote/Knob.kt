@@ -4,6 +4,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
@@ -11,6 +12,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.input.pointer.PointerEventType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
@@ -28,13 +30,16 @@ import kotlin.math.roundToInt
  * The amp's smooth volume knob: turn it in circles, from anywhere on it (relative, no jumps), one haptic tick per dB.
  * No mark and no scale, like the real one: the display tells the volume.
  * [onMove] gets whole dB, at most once per 80 ms while turning, and the final value on release.
+ * A mouse wheel over it moves the volume by steps, through [onStep].
  */
 @Composable
-fun VolumeKnob(value: Float?, limit: Float, enabled: Boolean, description: String, onMove: (Float) -> Unit, modifier: Modifier = Modifier) {
+fun VolumeKnob(value: Float?, limit: Float, enabled: Boolean, description: String, onMove: (Float) -> Unit, onStep: (Float) -> Unit, modifier: Modifier = Modifier) {
     val f = LocalFinish.current
     val haptic = LocalHapticFeedback.current
     val current by rememberUpdatedState(value)
     val move by rememberUpdatedState(onMove)
+    val step by rememberUpdatedState(onStep)
+    val wheel = remember { WheelSteps() }
     val input = if (!enabled) Modifier else Modifier.pointerInput(limit) {
         var last = 0f; var turn: KnobTurn? = null; var db = 0; var sentDb = 0; var sentAt = -CONFIRM_MS
         fun angle(o: Offset) = Math.toDegrees(atan2((o.y - size.height / 2f).toDouble(), (o.x - size.width / 2f).toDouble())).toFloat()
@@ -54,13 +59,24 @@ fun VolumeKnob(value: Float?, limit: Float, enabled: Boolean, description: Strin
             if (db != sentDb && change.uptimeMillis - sentAt >= 80) { sentAt = change.uptimeMillis; sentDb = db; move(db.toFloat()) }
         }
     }
+    val scroll = if (!enabled) Modifier else Modifier.pointerInput(Unit) {
+        awaitPointerEventScope {
+            while (true) {
+                val e = awaitPointerEvent()
+                if (e.type != PointerEventType.Scroll) continue
+                val db = wheel.add(e.changes.sumOf { it.scrollDelta.y.toDouble() }.toFloat())
+                e.changes.forEach { it.consume() } // the panel itself must not scroll
+                if (db != 0f) step(db)
+            }
+        }
+    }
     Canvas(
         modifier.semantics {
             contentDescription = description
             stateDescription = value?.let { "${it.roundToInt()} dB" } ?: "---"
             progressBarRangeInfo = maxOf(limit, value ?: MIN_DB).let { top -> ProgressBarRangeInfo(value ?: MIN_DB, MIN_DB..top, steps = (top - MIN_DB).roundToInt() - 1) } // steps of 1 dB
             if (enabled) setProgress { v -> move(v.roundToInt().toFloat()); true } else disabled() // TalkBack: swipe up or down to adjust
-        }.then(input),
+        }.then(input).then(scroll),
     ) {
         val r = size.minDimension / 2 - 6.dp.toPx(); val c = center
         val low = Offset(c.x, c.y + r * 0.1f); val reach = r * 1.13f

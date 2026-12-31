@@ -4,7 +4,7 @@ plugins { id("com.android.application"); id("org.jetbrains.kotlin.plugin.compose
 android {
     namespace = "io.github.benoit_prentout.nadremote"
     compileSdk { version = release(37) { minorApiLevel = 1 } }
-    defaultConfig { applicationId = "io.github.benoit_prentout.nadremote"; minSdk = 26; targetSdk = 35; versionCode = 5; versionName = "0.2.1" }
+    defaultConfig { applicationId = "io.github.benoit_prentout.nadremote"; minSdk = 26; targetSdk = 35; versionCode = 6; versionName = providers.gradleProperty("appVersion").get() }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
     // Release signing: keystore lives outside the repository (~/.config/nad-wifi-app/keystore.properties).
     val ks = Properties().apply { File(System.getProperty("user.home"), ".config/nad-wifi-app/keystore.properties").takeIf { it.exists() }?.inputStream()?.use { load(it) } }
@@ -12,6 +12,7 @@ android {
     // The debug build installs next to the signed release, so a test never touches the everyday app.
     buildTypes { debug { applicationIdSuffix = ".debug"; versionNameSuffix = "-debug" }; release { isMinifyEnabled = true; isShrinkResources = true; proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt")); if (ks.isNotEmpty()) signingConfig = signingConfigs.getByName("release") } }
     buildFeatures { compose = true }
+    sourceSets["main"].kotlin.directories.add("../ui/src") // screens and connection logic, shared with the desktop app
     testOptions { unitTests { isIncludeAndroidResources = true } }
 }
 dependencies {

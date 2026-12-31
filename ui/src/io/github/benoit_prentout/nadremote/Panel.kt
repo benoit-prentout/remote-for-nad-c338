@@ -1,6 +1,5 @@
 package io.github.benoit_prentout.nadremote
 
-import android.provider.Settings
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
@@ -9,7 +8,9 @@ import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.InteractionSource
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -25,6 +26,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
@@ -36,12 +39,12 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.ImageShader
 import androidx.compose.ui.graphics.ShaderBrush
 import androidx.compose.ui.graphics.TileMode
-import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.input.InputMode
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.LocalInputModeManager
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -61,7 +64,7 @@ import androidx.compose.ui.unit.sp
 private val grain: ImageBitmap by lazy {
     val n = 128; val rnd = java.util.Random(338)
     val px = IntArray(n * n) { val on = rnd.nextInt(100); (if (on < 50) 0x00FFFFFF else 0x00000000) or (rnd.nextInt(12) shl 24) }
-    android.graphics.Bitmap.createBitmap(px, n, n, android.graphics.Bitmap.Config.ARGB_8888).asImageBitmap()
+    imageOf(px, n)
 }
 
 /** The painted metal front, over the whole screen. */
@@ -93,13 +96,6 @@ fun Silk(text: AnnotatedString, modifier: Modifier = Modifier, size: TextUnit = 
 
 enum class LedState { Off, Blue, BlueBlink, Amber, White }
 
-/** False when the user turned animations off in the phone's settings. */
-@Composable
-fun animationsOn(): Boolean {
-    val ctx = LocalContext.current
-    return remember { Settings.Global.getFloat(ctx.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) > 0f }
-}
-
 @Composable
 private fun ledAlpha(led: LedState): Float {
     if (led != LedState.BlueBlink || !animationsOn()) return 1f
@@ -111,6 +107,14 @@ private fun DrawScope.led(c: Color, center: Offset, alpha: Float) {
     val w = 3.5.dp.toPx(); val h = 8.dp.toPx()
     drawCircle(Brush.radialGradient(listOf(c.copy(alpha = 0.55f * alpha), Color.Transparent), center, 13.dp.toPx()), 13.dp.toPx(), center)
     drawRoundRect(c.copy(alpha = alpha), Offset(center.x - w / 2, center.y - h / 2), Size(w, h), CornerRadius(w / 2))
+}
+
+/** An outline around what the keyboard has reached; never after a touch or a click. */
+@Composable
+fun Modifier.focusRing(src: InteractionSource, color: Color, corner: Dp): Modifier {
+    val focused by src.collectIsFocusedAsState()
+    if (!focused || LocalInputModeManager.current.inputMode != InputMode.Keyboard) return this
+    return drawWithContent { drawContent(); drawRoundRect(color, cornerRadius = CornerRadius(corner.toPx()), style = Stroke(2.dp.toPx())) }
 }
 
 /**
@@ -131,7 +135,7 @@ fun PanelButton(
     Column(modifier.alpha(if (enabled || led != LedState.Off) 1f else 0.55f), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
         if (label != null) Silk(AnnotatedString(label), Modifier.clearAndSetSemantics {}, labelSize)
         Canvas(
-            Modifier.size(size)
+            Modifier.size(size).focusRing(src, f.silk, size / 2)
                 .clickable(src, indication = null, enabled = enabled, role = Role.Button) { haptic.performHapticFeedback(HapticFeedbackType.ContextClick); onClick() }
                 .semantics {
                     contentDescription = description

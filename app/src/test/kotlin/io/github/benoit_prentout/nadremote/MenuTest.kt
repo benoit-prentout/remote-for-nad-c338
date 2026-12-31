@@ -99,5 +99,16 @@ class MenuTest {
         ui.onNodeWithContentDescription("Power").assertIsDisplayed()
     }
 
+    @Test fun withoutPhoneKeysTheirSettingsAreHidden() {
+        menu(ampWith(*on).apply { phoneKeys = false; volKeys = true })
+        ui.onNodeWithText("Phone volume buttons").assertDoesNotExist(); ui.onNodeWithText("Keep them active in the background").assertDoesNotExist()
+    }
+
+    @Test fun copyingTheLogGoesThroughTheHost() {
+        ConnLog.lines.clear(); ConnLog.lines.add("connected")
+        menu(); text("Copy").performClick()
+        assertEquals(listOf("copy connected"), calls.log); ConnLog.lines.clear()
+    }
+
     @Test fun backButtonClosesTheMenu() { menu(); ui.onNodeWithContentDescription("Back").performClick(); assertEquals(1, closed) }
 }

@@ -54,7 +54,7 @@ class PanelTest {
     }
 
     private fun knob(value: Float?, enabled: Boolean, moves: MutableList<Float>) =
-        show { VolumeKnob(value, 12f, enabled, "Volume", { moves += it }, Modifier.size(220.dp)) }
+        show { VolumeKnob(value, 12f, enabled, "Volume", { moves += it }, {}, Modifier.size(220.dp)) }
 
     @Test fun knobIsAdjustableByScreenReaders() {
         val moves = mutableListOf<Float>()
@@ -102,7 +102,7 @@ class PanelTest {
 
     @Test fun fingerRestingWhileTheAmpIsTurnedDownDoesNotJumpBackUp() {
         val moves = mutableListOf<Float>(); var value by mutableStateOf(-20f)
-        show { VolumeKnob(value, 12f, true, "Volume", { moves += it; value = it }, Modifier.size(220.dp)) }
+        show { VolumeKnob(value, 12f, true, "Volume", { moves += it; value = it }, {}, Modifier.size(220.dp)) }
         val knob = ui.onNodeWithContentDescription("Volume")
         fun TouchInjectionScope.at(deg: Int) = Math.toRadians(deg.toDouble()).let { Offset(centerX + 80f * cos(it).toFloat(), centerY + 80f * sin(it).toFloat()) }
         knob.performTouchInput { down(at(-90)); for (d in -85..-40 step 5) moveTo(at(d)) }

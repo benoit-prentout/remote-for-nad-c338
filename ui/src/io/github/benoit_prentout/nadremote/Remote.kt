@@ -32,7 +32,6 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -220,6 +219,7 @@ private fun SourceName(s: Source, lit: Boolean, enabled: Boolean, modifier: Modi
     val name = stringResource(s.label)
     Box(
         modifier.height(48.dp)
+            .focusRing(src, Vfd.lit, 8.dp)
             .clickable(src, indication = null, enabled = enabled, role = Role.RadioButton) { haptic.performHapticFeedback(HapticFeedbackType.ContextClick); onClick() }
             .semantics { contentDescription = name; selected = lit }
             .padding(horizontal = 3.dp, vertical = 6.dp)
@@ -248,7 +248,7 @@ private fun Volume(amp: Amp, a: Actions, status: AmpStatus, knob: Dp, corners: B
     Silk(AnnotatedString(stringResource(R.string.panel_volume)), Modifier.clearAndSetSemantics {})
     Spacer(Modifier.height(6.dp))
     Box(Modifier.widthIn(max = 380.dp).fillMaxWidth()) {
-        VolumeKnob(amp.shownVolume, amp.maxVolume, on, stringResource(R.string.cd_volume), a.moveVolume, Modifier.align(Alignment.TopCenter).size(knob))
+        VolumeKnob(amp.shownVolume, amp.maxVolume, on, stringResource(R.string.cd_volume), a.moveVolume, a.stepVolume, Modifier.align(Alignment.TopCenter).size(knob))
         if (corners) {
             val left = Modifier.align(Alignment.BottomStart); val right = Modifier.align(Alignment.BottomEnd)
             if (amp.sources == SourceLayout.Display) {
