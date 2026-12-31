@@ -6,6 +6,8 @@ HERE = pathlib.Path(__file__).parent
 DOCS = HERE.parent / 'docs'
 SITE = 'https://benoit-prentout.github.io/remote-for-nad-c338/'
 REPO = 'https://github.com/benoit-prentout/remote-for-nad-c338'
+VERSION = re.search(r'^appVersion=(.+)$', (HERE.parent / 'gradle.properties').read_text(), re.M).group(1)
+FILES = [['windows.msi'], ['mac-arm64.dmg'], ['linux.deb', 'linux.tar.gz']]  # in the order of "computer" in text.json
 TEXT = json.loads((HERE / 'text.json').read_text())
 CSS = re.sub(r'\n', '', (HERE / 'style.css').read_text())
 JS = (HERE / 'demo.js').read_text().strip()
@@ -49,19 +51,22 @@ def page(c, t):
     end, comma = ('。', '、') if c == 'zh' else ('.', ', ')
     app = {
         '@context': 'https://schema.org', '@type': 'SoftwareApplication', 'name': 'Remote for NAD C 338', 'alternateName': ['Remote for NAD amps', 'NAD Open Remote'],
-        'description': t['description'], 'url': SITE + path(c), 'image': SITE + 'banner.jpg', 'applicationCategory': 'MultimediaApplication', 'operatingSystem': 'Android 8+',
+        'description': t['description'], 'url': SITE + path(c), 'image': SITE + 'banner.jpg', 'applicationCategory': 'MultimediaApplication', 'operatingSystem': 'Android 8+, Windows 10+, macOS 13+, Linux', 'softwareVersion': VERSION,
         'downloadUrl': REPO + '/releases/latest', 'sameAs': REPO, 'license': 'https://www.gnu.org/licenses/gpl-3.0.html', 'isAccessibleForFree': True,
         'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'EUR'},
     }
     links = ''.join(f'<a href="{home(o)}" lang="{tag(o)}" hreflang="{tag(o)}"{" aria-current=page" if o == c else ""}>{x["name"]}</a>' for o, x in TEXT.items())
     finishes = ''.join(f'<label><input type="radio" name="f" id="f{i}"{" checked" if i == 0 else ""}>{n}</label>' for i, n in enumerate(t['finishes']))
     shots = ''.join(f'<img src="{up}screenshots/{f}.webp" width="560" height="1206" loading="lazy" decoding="async" alt="{x}">' for f, x in zip(['one-button-per-source', 'light', 'menu'], t['screens']))
+    file = lambda f: f'{REPO}/releases/download/v{VERSION}/Remote-for-NAD-C-338-{VERSION}-{f}'
+    computer = items(f'<strong>{n}</strong> <br>{"".join(f"""<a class=dl href="{file(f)}">↓ .{f.split(".", 1)[1]}</a>""" for f in fs)}<br>{x}' for (n, x), fs in zip(t['computer'], FILES))
     body = f'''<header class="bar"><img src="{up}icon.svg" width="40" height="40" alt="">Remote for NAD C 338<details><summary>{t['name']}</summary><div>{links}</div></details></header>
 <main>
-<div class="top"><h1>{t['headline']}</h1><p>{t['intro']}</p><p class="cta"><a class="go" href="{REPO}/releases/latest">{t['download']}</a><a class="go" href="{REPO}">★ GitHub</a></p><p class="note">{t['download_note']}</p></div>
+<div class="top"><h1>{t['headline']}</h1><p>{t['intro']}</p><p class="cta"><a class="go" href="{REPO}/releases/latest">{t['download']}</a><a class="go" href="#computer">{t['download_computer']}</a><a class="go" href="{REPO}">★ GitHub</a></p><p class="note">{t['download_note']}</p></div>
 {amp()}
 <div class="under"><p>{t['demo']}</p><fieldset><legend>{t['finish']}</legend>{finishes}</fieldset></div>
 <section><h2>{t['features_title']}</h2>{items(t['features'])}<div class="shots">{shots}</div></section>
+<section id="computer"><h2>{t['computer_title']}</h2>{computer}</section>
 <section><h2>{t['amp_title']}</h2><p>{t['amp']} {a(REPO + '/issues/new?template=amp-report.yml', t['amp_link'])}{end}</p></section>
 <section><h2>{t['lost_title']}</h2>{items(t['lost'])}</section>
 <section><h2>{t['star_title']}</h2><p>{t['star'].replace('<a>', f'<a href="{REPO}">')}</p></section>
