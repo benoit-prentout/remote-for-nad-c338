@@ -1,6 +1,6 @@
 # Remote for NAD C 338 0.3.0 : widget et bouton de réglages rapides
 
-Date : 2026-12-31. Statut : à valider.
+Date : 2026-12-31. Statut : en pause, le widget n’est pas retenu pour le moment.
 Les points marqués **(choix proposé)** sont des décisions de rédaction, pas des demandes explicites.
 
 ![Aperçu](2026-12-31-widget-mockup.png)
