@@ -137,6 +137,9 @@ class Session(val amp: Amp, private val host: Host, version: String, private val
         client = NadClient(h, port, onState = { k, v -> onUi { onAmpState(k, v) } }, onEvent = ConnLog::add, onConnected = { ok -> onUi { onLink(ok) } }).also { it.start() }
     }
 
+    /** The computer slept: the old link may be dead without looking so. Replaces it at once. */
+    fun wokeUp() { val ip = saved<String>("ip"); if (client != null && !ip.isNullOrBlank()) connect(ip, saved("port") ?: 30001, rescanIfUnreachable = amp.s.isEmpty()) }
+
     /** The client connected, or failed to, or lost the connection. */
     internal fun onLink(ok: Boolean) {
         if (ok) { everConnected = true; down = false; host.cancel(markDown); amp.connected = true; return }

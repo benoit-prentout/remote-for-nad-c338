@@ -43,11 +43,12 @@ class FakeAmp(vararg state: Pair<String, String>) : AutoCloseable {
     private val server = ServerSocket(0, 5, InetAddress.getByName("127.0.0.1"))
     val port get() = server.localPort
     val got = LinkedBlockingQueue<String>()
+    @Volatile var connections = 0
     @Volatile private var out: java.io.OutputStream? = null
     private val state = state.toMap()
     init {
         thread(isDaemon = true) {
-            runCatching { while (true) server.accept().let { s -> thread(isDaemon = true) { runCatching {
+            runCatching { while (true) server.accept().let { s -> connections++; thread(isDaemon = true) { runCatching {
                 out = s.getOutputStream()
                 s.getInputStream().bufferedReader().forEachLine { l ->
                     if (l == "Main?") this.state.forEach { (k, v) -> say("$k=$v") } else if (l == "Main.Power?") say("Power=${this.state["Power"]}") else { got += l; say(l.removePrefix("Main.")) }
@@ -110,6 +111,15 @@ class SessionTest {
         s.close(); runCatching { a.say("Volume=-10.0") }; Thread.sleep(150); h.pass(5000)
         assertEquals("-30.0", s.amp.s["Volume"]); assertTrue(s.amp.connected)
     }
+
+    /** A link that died while the computer slept still looks alive: it must not be trusted. */
+    @Test fun wakingUpReconnectsAtOnce() {
+        val (s, h, a) = connected("Power" to "On", "Volume" to "-30.0")
+        s.wokeUp(); h.until("a second connection") { a.connections == 2 && s.amp.connected }
+        h.until("volume control") { s.stepVolume(-1f); a.got.isNotEmpty() }
+        assertEquals("Main.Volume=-31.0", a.next())
+    }
+    @Test fun wakingUpWithoutAnAmpDoesNothing() { val h = FakeHost(); Session(Amp(), h, "0.3.0").also { session = it }.wokeUp(); h.run() }
 
     @Test fun forgettingTheAmpErasesIt() {
         val (s, h, _) = connected("Power" to "On")

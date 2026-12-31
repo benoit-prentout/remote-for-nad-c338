@@ -72,6 +72,8 @@ private class Computer(folder: File, private val amp: Amp) : Host {
 
 fun main() {
     val folder = settingsFolder(System.getProperty("os.name"), System.getenv(), File(System.getProperty("user.home")))
+    var showWindow = {}
+    if (!OneCopy(folder).start { SwingUtilities.invokeLater { showWindow() } }) return
     val amp = Amp().apply { phoneKeys = false }
     val computer = Computer(folder, amp)
     ConnLog.init(File(folder, "connection.log"), onUi = { SwingUtilities.invokeLater(it) }, network = { "" })
@@ -79,6 +81,8 @@ fun main() {
     SwingUtilities.invokeAndWait { session.start(); computer.languageChanged() }
 
     val keys = PanelKeys(amp, session::stepVolume, session::toggleMute, computer::now)
+    val sleep = SleepWatch(maxGapMs = 10_000)
+    Timer(2000) { if (sleep.slept(System.currentTimeMillis())) session.wokeUp() }.start()
     val place = placeWindow(savedPlace(computer.store.all["window"]), screens())
     val state = WindowState(position = WindowPosition(place.x.dp, place.y.dp), size = DpSize(place.width.dp, place.height.dp))
     val icon = BitmapPainter(ImageIO.read(Amp::class.java.getResource("/icon.png")).toComposeImageBitmap())
@@ -90,6 +94,7 @@ fun main() {
             DisposableEffect(Unit) {
                 window.minimumSize = Dimension(MIN_WIDTH, MIN_HEIGHT)
                 window.bounds = place // again now that it has its frame: some Linux desktops had taken the frame off its size
+                showWindow = { state.isMinimized = false; window.isAlwaysOnTop = true; window.toFront(); window.isAlwaysOnTop = false }
                 val w = watch(window, session) { if (state.placement == WindowPlacement.Floating) computer.store.put("window" to window.bounds.run { "$x,$y,$width,$height" }) }
                 onDispose { window.removeWindowListener(w); window.removeWindowStateListener(w); window.removeWindowFocusListener(w) }
             }
