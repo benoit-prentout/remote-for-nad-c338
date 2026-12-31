@@ -12,6 +12,7 @@ android {
     // The debug build installs next to the signed release, so a test never touches the everyday app.
     buildTypes { debug { applicationIdSuffix = ".debug"; versionNameSuffix = "-debug" }; release { isMinifyEnabled = true; isShrinkResources = true; proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt")); if (ks.isNotEmpty()) signingConfig = signingConfigs.getByName("release") } }
     buildFeatures { compose = true }
+    sourceSets["main"].kotlin.directories.add("../ui/src") // screens and connection logic, shared with the desktop app
     testOptions { unitTests { isIncludeAndroidResources = true } }
 }
 dependencies {

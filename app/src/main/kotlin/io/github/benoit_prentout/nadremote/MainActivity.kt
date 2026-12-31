@@ -13,52 +13,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.*
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.graphics.toArgb
-
-// ponytail: all state lives in this one holder; split into a ViewModel only if screens multiply.
-class Amp {
-    val s = mutableStateMapOf<String, String>()
-    var connected by mutableStateOf(false)
-    var scanning by mutableStateOf(false)
-    var message by mutableStateOf<Int?>(null)
-    var found by mutableStateOf<Map<String, String>>(emptyMap())
-    var maxVolume by mutableStateOf(12f)
-    var volKeys by mutableStateOf(true)
-    var bgKeys by mutableStateOf(false)
-    var updateCheck by mutableStateOf(true)
-    var update by mutableStateOf<Release?>(null)          // newer release found, not dismissed
-    var updateMsg by mutableStateOf<Int?>(null)           // result of the last manual check
-    var updateMsgArg by mutableStateOf("")
-    var version = ""
-    var host by mutableStateOf("")
-    var lang by mutableStateOf("system")
-    var finish by mutableStateOf(FinishChoice.Graphite)
-    var sources by mutableStateOf(SourceLayout.Display)
-    val on get() = s["Power"] == "On"
-    var shownVolume by mutableStateOf<Float?>(null)       // requested value until confirmed, then the amp's own
-    var atLimit by mutableStateOf(false)
-    /** Searching the network, or waiting for the first answer of the saved amp. */
-    val looking get() = scanning || (host.isNotEmpty() && message == null)
-    fun flag(k: String) = s[k] == "On"
-}
-
-class Actions(
-    val stepVolume: (Float) -> Unit, val moveVolume: (Float) -> Unit, val setFinish: (FinishChoice) -> Unit, val setSources: (SourceLayout) -> Unit,
-    val send: (String, String) -> Unit, val raw: (String) -> Unit, val find: () -> Unit, val connect: (String, Int) -> Unit,
-    val forget: () -> Unit, val setLang: (String) -> Unit, val setMaxVolume: (Float) -> Unit, val setVolKeys: (Boolean) -> Unit, val setBgKeys: (Boolean) -> Unit, val setUpdateCheck: (Boolean) -> Unit, val checkNow: () -> Unit, val dismissUpdate: () -> Unit, val open: (String) -> Unit,
-)
-
-/** The one screen: the menu when it is open, else the front panel, with or without an amp. */
-@Composable
-fun App(amp: Amp, a: Actions) {
-    var menu by rememberSaveable { mutableStateOf(false) } // survives the restart that follows a change of language
-    when {
-        menu -> MenuScreen(amp, a) { menu = false }
-        ampStatus(amp.s, amp.connected) == AmpStatus.None -> ConnectScreen(amp, a) { menu = true }
-        else -> RemoteScreen(amp, a) { menu = true }
-    }
-}
 
 class MainActivity : ComponentActivity() {
     private var client: NadClient? = null
@@ -158,7 +113,7 @@ class MainActivity : ComponentActivity() {
         prefs = getSharedPreferences("p", MODE_PRIVATE)
         amp.finish = startFinish(prefs.all); prefs.edit().putString("finish", amp.finish.name).apply() // before anything else is saved
         prefs.registerOnSharedPreferenceChangeListener(onPref)
-        ConnLog.load(this)
+        startConnLog(this)
         amp.maxVolume = prefs.getFloat("maxVol", MAX_DB); volume.limit = amp.maxVolume
         amp.volKeys = prefs.getBoolean("volKeys", true)
         amp.bgKeys = prefs.getBoolean("bgKeys", false)
@@ -190,6 +145,7 @@ class MainActivity : ComponentActivity() {
             checkNow = { checkUpdate(manual = true) },
             dismissUpdate = { amp.update?.let { prefs.edit().putString("dismissed", it.tag).apply() }; amp.update = null },
             open = { url -> if (url.startsWith(REPO_URL)) runCatching { startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(url))) } },
+            copy = { getSystemService(android.content.ClipboardManager::class.java).setPrimaryClip(android.content.ClipData.newPlainText("log", it)) },
         )
         setContent {
             val dark = finishOf(amp.finish, isSystemInDarkTheme()).dark
@@ -216,7 +172,7 @@ class MainActivity : ComponentActivity() {
         val no = ++clientNo
         fun onUi(f: () -> Unit) = runOnUiThread { if (no == clientNo) f() }
         everConnected = false; down = false; rescanWhenUnreachable = rescanIfUnreachable
-        client = NadClient(h, port, onState = { k, v -> onUi { onAmpState(k, v) } }, onEvent = { ConnLog.add(this, it) }, onConnected = { ok -> onUi { onLink(ok) } }).also { it.start() }
+        client = NadClient(h, port, onState = { k, v -> onUi { onAmpState(k, v) } }, onEvent = { ConnLog.add(it) }, onConnected = { ok -> onUi { onLink(ok) } }).also { it.start() }
     }
 
     private var everConnected = false

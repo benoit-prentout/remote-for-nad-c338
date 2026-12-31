@@ -1,6 +1,5 @@
 package io.github.benoit_prentout.nadremote
 
-import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -41,8 +40,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -116,8 +113,8 @@ private fun AppSection(amp: Amp, a: Actions) = Section(R.string.app_section) {
         Label(title, stringResource(R.string.volume_limit_sub))
         Slider(amp.maxVolume, { a.setMaxVolume(Math.round(it).toFloat()) }, Modifier.semantics { contentDescription = title }, valueRange = -40f..MAX_DB) // whole dB, no tick marks
     }
-    Setting(R.string.vol_keys, R.string.vol_keys_sub, amp.volKeys, onChange = a.setVolKeys)
-    if (amp.volKeys) Setting(R.string.bg_keys, R.string.bg_keys_sub, amp.bgKeys, onChange = a.setBgKeys)
+    if (amp.phoneKeys) Setting(R.string.vol_keys, R.string.vol_keys_sub, amp.volKeys, onChange = a.setVolKeys)
+    if (amp.phoneKeys && amp.volKeys) Setting(R.string.bg_keys, R.string.bg_keys_sub, amp.bgKeys, onChange = a.setBgKeys)
     Setting(R.string.check_updates, R.string.check_updates_sub, amp.updateCheck, onChange = a.setUpdateCheck)
     Wide(R.string.check_now, onClick = a.checkNow)
     amp.updateMsg?.let { Text(stringResource(it, amp.updateMsgArg), Modifier.semantics { liveRegion = LiveRegionMode.Polite }, style = MaterialTheme.typography.bodyMedium) }
@@ -130,16 +127,13 @@ private fun AdvancedSection(a: Actions) = Section(R.string.advanced) {
     OutlinedTextField(raw, { raw = it }, Modifier.fillMaxWidth(), singleLine = true, label = { Text(stringResource(R.string.raw_title)) }, placeholder = { Text("Main.Key=Value") }, keyboardOptions = KeyboardOptions(autoCorrectEnabled = false))
     Wide(R.string.send, raw.startsWith("Main.")) { a.raw(raw.trim()); raw = "" }
 
-    val ctx = LocalContext.current
     val lines = ConnLog.lines
     var shown by rememberSaveable { mutableStateOf(false) } // collapsed by default: the log is long
     Label(stringResource(R.string.conn_log), stringResource(R.string.conn_log_sub))
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         OutlinedButton({ shown = !shown }) { Text(stringResource(if (shown) R.string.hide_log else R.string.show_log)) }
-        OutlinedButton({
-            ctx.getSystemService(android.content.ClipboardManager::class.java).setPrimaryClip(android.content.ClipData.newPlainText("log", lines.joinToString("\n")))
-        }, enabled = lines.isNotEmpty()) { Text(stringResource(R.string.copy)) }
-        OutlinedButton({ ConnLog.clear(ctx) }, enabled = lines.isNotEmpty()) { Text(stringResource(R.string.clear)) }
+        OutlinedButton({ a.copy(lines.joinToString("\n")) }, enabled = lines.isNotEmpty()) { Text(stringResource(R.string.copy)) }
+        OutlinedButton({ ConnLog.clear() }, enabled = lines.isNotEmpty()) { Text(stringResource(R.string.clear)) }
     }
     if (shown) Surface(Modifier.fillMaxWidth(), shape = RoundedCornerShape(14.dp), color = MaterialTheme.colorScheme.surfaceContainer) {
         Text(

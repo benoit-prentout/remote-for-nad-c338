@@ -1,6 +1,5 @@
 package io.github.benoit_prentout.nadremote
 
-import android.provider.Settings
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
@@ -36,10 +35,8 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.ImageShader
 import androidx.compose.ui.graphics.ShaderBrush
 import androidx.compose.ui.graphics.TileMode
-import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.Role
@@ -61,7 +58,7 @@ import androidx.compose.ui.unit.sp
 private val grain: ImageBitmap by lazy {
     val n = 128; val rnd = java.util.Random(338)
     val px = IntArray(n * n) { val on = rnd.nextInt(100); (if (on < 50) 0x00FFFFFF else 0x00000000) or (rnd.nextInt(12) shl 24) }
-    android.graphics.Bitmap.createBitmap(px, n, n, android.graphics.Bitmap.Config.ARGB_8888).asImageBitmap()
+    imageOf(px, n)
 }
 
 /** The painted metal front, over the whole screen. */
@@ -92,13 +89,6 @@ fun Silk(text: AnnotatedString, modifier: Modifier = Modifier, size: TextUnit = 
 }
 
 enum class LedState { Off, Blue, BlueBlink, Amber, White }
-
-/** False when the user turned animations off in the phone's settings. */
-@Composable
-fun animationsOn(): Boolean {
-    val ctx = LocalContext.current
-    return remember { Settings.Global.getFloat(ctx.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) > 0f }
-}
 
 @Composable
 private fun ledAlpha(led: LedState): Float {

@@ -52,7 +52,7 @@
     <string name="on">Allumé</string>
     <string name="off">Éteint</string>
     <string name="conn_log">Journal de connexion</string>
-    <string name="conn_log_sub">Chaque connexion et coupure avec sa cause et le signal Wi-Fi, conservé sur ce téléphone. Copiez-le pour diagnostiquer un problème.</string>
+    <string name="conn_log_sub">Chaque connexion et coupure avec sa cause et le signal Wi-Fi, conservé sur cet appareil. Copiez-le pour diagnostiquer un problème.</string>
     <string name="log_empty">Rien d\'enregistré pour l\'instant.</string>
     <string name="copy">Copier</string>
     <string name="clear">Effacer</string>
