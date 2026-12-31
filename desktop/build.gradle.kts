@@ -46,11 +46,13 @@ kotlin {
     sourceSets["main"].kotlin.srcDir("../ui/src") // the screens and the connection logic, shared with the Android app
     sourceSets["main"].kotlin.srcDir(generateStrings)
 }
+tasks.processResources { from(rootProject.file("LICENSE")) } // travels with the app
 dependencies {
     implementation(project(":protocol"))
     implementation(compose.desktop.currentOs)
     implementation("org.jetbrains.compose.material3:material3:1.9.0")
-    testImplementation(kotlin("test"))
+    testImplementation(kotlin("test-junit"))
+    testImplementation("org.jetbrains.compose.ui:ui-test-junit4:1.13.0")
 }
 compose.desktop {
     application {
@@ -61,8 +63,13 @@ compose.desktop {
             packageName = "Remote for NAD C 338"
             packageVersion = appVersion.get()
             description = "Remote control for the NAD C 338 amplifier"
-            licenseFile = rootProject.file("LICENSE")
-            modules("jdk.crypto.ec", "jdk.accessibility") // HTTPS for the update check; screen readers on Windows
+            modules("jdk.unsupported", "jdk.crypto.ec", "jdk.accessibility") // HTTPS for the update check; screen readers on Windows
+            windows {
+                iconFile = file("icons/icon.ico")
+                perUserInstall = true // no administrator needed
+                menu = true
+                upgradeUuid = "6f0d3c0e-6a0b-4d0e-9d39-0c338c338a11" // never change it: a new version finds the old one by it
+            }
             linux { packageName = "remote-for-nad-c338"; iconFile = file("icons/icon.png") }
         }
     }

@@ -28,3 +28,40 @@ jobs:
         with:
           name: debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
+  desktop-windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: gradle
+      - name: Tests and installer
+        run: ./gradlew.bat :protocol:test :desktop:test :desktop:packageMsi --console=plain
+      - name: Install it, start it, check that it stays open
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory out | Out-Null
+          $msi = Get-ChildItem desktop/build/compose/binaries/main/msi/*.msi
+          Copy-Item $msi "out/Remote-for-NAD-C-338-$($msi.BaseName.Split('-')[-1])-windows.msi"
+          $p = Start-Process msiexec -ArgumentList '/i', "`"$msi`"", '/qn', '/l*v', 'install.log' -Wait -PassThru
+          if ($p.ExitCode -ne 0) { Get-Content install.log -Tail 40; exit 1 }
+          $exe = Get-ChildItem "$env:LOCALAPPDATA" -Recurse -Filter 'Remote for NAD C 338.exe' -ErrorAction SilentlyContinue | Select-Object -First 1
+          $app = Start-Process $exe.FullName -PassThru
+          Start-Sleep 15
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+          $img = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+          [System.Drawing.Graphics]::FromImage($img).CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size)
+          $img.Save("$PWD/out/screenshot.png")
+          if (-not (Get-Process 'Remote for NAD C 338' -ErrorAction SilentlyContinue)) { Write-Output '::error::The app closed by itself'; exit 1 }
+          Get-Content "$env:APPDATA/Remote for NAD C 338/settings.properties"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: windows
+          path: out
