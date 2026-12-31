@@ -78,13 +78,14 @@ fun main() {
     val session = Session(amp, computer, APP_VERSION)
     SwingUtilities.invokeAndWait { session.start(); computer.languageChanged() }
 
+    val keys = PanelKeys(amp, session::stepVolume, session::toggleMute, computer::now)
     val place = placeWindow(savedPlace(computer.store.all["window"]), screens())
     val state = WindowState(position = WindowPosition(place.x.dp, place.y.dp), size = DpSize(place.width.dp, place.height.dp))
     val icon = BitmapPainter(ImageIO.read(Amp::class.java.getResource("/icon.png")).toComposeImageBitmap())
 
     application(exitProcessOnExit = true) {
         Window(
-            onCloseRequest = { session.close(); exitApplication() }, state = state, title = stringResource(R.string.app_name), icon = icon,
+            onCloseRequest = { session.close(); exitApplication() }, state = state, title = stringResource(R.string.app_name), icon = icon, onPreviewKeyEvent = keys::on,
         ) {
             DisposableEffect(Unit) {
                 window.minimumSize = Dimension(MIN_WIDTH, MIN_HEIGHT)

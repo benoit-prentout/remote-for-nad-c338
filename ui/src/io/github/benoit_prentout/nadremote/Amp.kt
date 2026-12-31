@@ -26,6 +26,7 @@ class Amp {
     val on get() = s["Power"] == "On"
     var shownVolume by mutableStateOf<Float?>(null)       // requested value until confirmed, then the amp's own
     var atLimit by mutableStateOf(false)
+    var menuOpen by mutableStateOf(false)
     /** Searching the network, or waiting for the first answer of the saved amp. */
     val looking get() = scanning || (host.isNotEmpty() && message == null)
     fun flag(k: String) = s[k] == "On"
@@ -41,6 +42,7 @@ class Actions(
 @Composable
 fun App(amp: Amp, a: Actions) {
     var menu by rememberSaveable { mutableStateOf(false) } // survives the restart that follows a change of language
+    SideEffect { amp.menuOpen = menu }
     when {
         menu -> MenuScreen(amp, a) { menu = false }
         ampStatus(amp.s, amp.connected) == AmpStatus.None -> ConnectScreen(amp, a) { menu = true }
