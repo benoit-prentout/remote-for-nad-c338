@@ -7,10 +7,15 @@ DOCS = HERE.parent / 'docs'
 SITE = 'https://benoit-prentout.github.io/remote-for-nad-c338/'
 REPO = 'https://github.com/benoit-prentout/remote-for-nad-c338'
 VERSION = re.search(r'^appVersion=(.+)$', (HERE.parent / 'gradle.properties').read_text(), re.M).group(1)
-FILES = [['windows.msi'], ['mac-arm64.dmg'], ['linux.deb', 'linux.tar.gz']]  # in the order of "computer" in text.json
+FILES = [['android', '.apk'], ['windows', '-windows.msi'], ['mac', '-mac-arm64.dmg'], ['linux', '-linux.deb', '-linux.tar.gz']]  # in the order of "systems" in text.json
 TEXT = json.loads((HERE / 'text.json').read_text())
 CSS = re.sub(r'\n', '', (HERE / 'style.css').read_text())
 JS = (HERE / 'demo.js').read_text().strip()
+# Right after the button, so that the visitor never sees it change. An iPad says it is a Mac, but has a touch screen.
+SYSTEM = '''(b=>{const u=navigator.userAgent,t=JSON.parse(b.dataset.for),n=/iPhone|iPad/.test(u)||/Mac/.test(u)&&navigator.maxTouchPoints>1?4:/Android|CrOS/.test(u)?0:/Windows/.test(u)?1:/Mac/.test(u)?2:/Linux/.test(u)?3:0
+b.textContent=t[n][0];b.href=t[n][1]})(document.getElementById('get'))'''
+# Right after the choice of finish, for the same reason.
+FINISH = "try{document.getElementById(localStorage.finish).checked=true}catch{}"
 
 tag = lambda c: 'zh-Hans' if c == 'zh' else c
 path = lambda c: '' if c == 'en' else c + '/'
@@ -57,20 +62,31 @@ def page(c, t):
     }
     links = ''.join(f'<a href="{home(o)}" lang="{tag(o)}" hreflang="{tag(o)}"{" aria-current=page" if o == c else ""}>{x["name"]}</a>' for o, x in TEXT.items())
     finishes = ''.join(f'<label><input type="radio" name="f" id="f{i}"{" checked" if i == 0 else ""}>{n}</label>' for i, n in enumerate(t['finishes']))
-    shots = ''.join(f'<img src="{up}screenshots/{f}.webp" width="560" height="1206" loading="lazy" decoding="async" alt="{x}">' for f, x in zip(['one-button-per-source', 'light', 'menu'], t['screens']))
-    file = lambda f: f'{REPO}/releases/download/v{VERSION}/Remote-for-NAD-C-338-{VERSION}-{f}'
-    computer = items(f'<strong>{n}</strong> <br>{"".join(f"""<a class=dl href="{file(f)}">↓ .{f.split(".", 1)[1]}</a>""" for f in fs)}<br>{x}' for (n, x), fs in zip(t['computer'], FILES))
-    body = f'''<header class="bar"><img src="{up}icon.svg" width="40" height="40" alt="">Remote for NAD C 338<details><summary>{t['name']}</summary><div>{links}</div></details></header>
+    shot = lambda f, w, h, x: f'<img src="{up}screenshots/{f}.webp" width="{w}" height="{h}" loading="lazy" decoding="async" alt="{x}">'
+    shots = f'<figure>{shot("computer", 1200, 695, t["screens"][0])}</figure>' + shot('one-button-per-source', 560, 1206, t['screens'][1]) + shot('menu', 560, 1206, t['screens'][2])
+    file = lambda f: f'{REPO}/releases/download/v{VERSION}/Remote-for-NAD-C-338-{VERSION}{f}'
+    ext = lambda f: '.' + re.sub(r'^-[a-z0-9-]+\.', '', f).lstrip('.')
+    cards, button = '', []
+    for (name, need, steps), (id, *files) in zip(t['systems'], FILES):
+        # One file: the big button downloads it and the page moves to its instructions. Mac and Linux: something to check or to choose first.
+        button.append([t['get'].format(name), file(files[0]) if id in ('android', 'windows') else '#' + id])
+        cards += (f'<div class="card" id="{id}"><h3>{name}</h3><p>{need}</p>' + (f'<p class="dim">{t["untested"]}</p>' if id in ('mac', 'linux') else '')
+                  + '<p class="files">' + ''.join(f'<a class="dl" href="{file(f)}" aria-label="{t["get"].format(name)} ({ext(f)})">↓ {ext(f)}</a>' for f in files) + '</p>'
+                  + (f'<details><summary>{t["steps"]}</summary><p>{steps}</p></details>' if steps else '') + '</div>')
+    button.append([t['download_title'], '#download'])
+    data = json.dumps(button, ensure_ascii=False).replace("'", '&#39;')
+    features = ''.join(f'<div><h3>{n}</h3><p>{x}</p></div>' for n, x in t['features'])
+    body = f'''<header class="bar"><img src="{up}icon.svg" width="40" height="40" alt=""><b>Remote for NAD C 338</b><nav><a href="#download">{t['nav'][0]}</a><a href="#help">{t['nav'][1]}</a><a href="{REPO}">GitHub</a></nav><details class="lang"><summary>{t['name']}</summary><div>{links}</div></details></header>
 <main>
-<div class="top"><h1>{t['headline']}</h1><p>{t['intro']}</p><p class="cta"><a class="go" href="{REPO}/releases/latest">{t['download']}</a><a class="go" href="#computer">{t['download_computer']}</a><a class="go" href="{REPO}">★ GitHub</a></p><p class="note">{t['download_note']}</p></div>
+<div class="top"><h1>{t['headline']}</h1><p>{t['intro']}</p><p class="cta"><a class="go" id="get" data-for='{data}' href="{button[0][1]}">{button[0][0]}</a><a class="go alt" href="#download">{t['other']}</a><span>{t['note']}</span></p></div>
+<script>{SYSTEM}</script>
 {amp()}
 <div class="under"><p>{t['demo']}</p><fieldset><legend>{t['finish']}</legend>{finishes}</fieldset></div>
-<section><h2>{t['features_title']}</h2>{items(t['features'])}<div class="shots">{shots}</div></section>
-<section id="computer"><h2>{t['computer_title']}</h2>{computer}</section>
-<section><h2>{t['amp_title']}</h2><p>{t['amp']} {a(REPO + '/issues/new?template=amp-report.yml', t['amp_link'])}{end}</p></section>
-<section><h2>{t['lost_title']}</h2>{items(t['lost'])}</section>
-<section><h2>{t['star_title']}</h2><p>{t['star'].replace('<a>', f'<a href="{REPO}">')}</p></section>
-<section><h2>{t['source_title']}</h2><p>{t['license']} {comma.join(a(REPO + p, x) for p, x in zip(['', '/blob/main/PROTOCOL.md', '/issues'], t['source_links']))}{end}</p></section>
+<script>{FINISH}</script>
+<section><h2>{t['features_title']}</h2><div class="three">{features}</div><div class="shots">{shots}</div></section>
+<section id="download"><h2>{t['download_title']}</h2><div class="two">{cards}</div><p class="dim">{t['no_ios']}</p></section>
+<section id="help"><h2>{t['nav'][1]}</h2><div class="two"><div><h3>{t['lost_title']}</h3>{items(t['lost'])}</div><div><h3>{t['amp_title']}</h3><p>{t['amp']} {a(REPO + '/issues/new?template=amp-report.yml', t['amp_link'])}{end}</p></div></div></section>
+<section><div class="two"><div><h2>{t['star_title']}</h2><p>{t['star']}</p><p class="files"><a class="dl" href="{REPO}">★ {t['star_button']}</a></p></div><div><h2>{t['source_title']}</h2><p>{t['license']} {comma.join(a(REPO + p, x) for p, x in zip(['', '/blob/main/PROTOCOL.md', '/issues'], t['source_links']))}{end}</p></div></div></section>
 <footer>{t['legal']}</footer>
 </main>'''
     body = re.sub(r'\b(NAD )?C 3([23])8', lambda m: m.group().replace(' ', '&nbsp;'), body)

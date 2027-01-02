@@ -20,4 +20,13 @@ all('#p,#e,#m').forEach(b=>b.onclick=()=>{if(b.id=='p'||is('#p')){on('#'+b.id,!i
 $('#dn').onclick=()=>move(Math.round(v)-1)
 $('#up').onclick=()=>move(Math.round(v)+1)
 all('.src button').forEach(b=>b.onclick=()=>{if(is('#p'))all('.src button').forEach(o=>{o.classList.toggle('on',o==b);o.setAttribute('aria-pressed',o==b)})})
+const tint=()=>{$('[name=theme-color]').content=getComputedStyle(d.documentElement).getPropertyValue('--top')}
+all('[name=f]').forEach(f=>f.onchange=()=>{try{localStorage.finish=f.id}catch{}tint()});tint()
+// Each download moves to the instructions of its system; a link to a system opens them too.
+const open=()=>{const s=location.hash&&$('.card'+location.hash+' details');if(s)s.open=true}
+addEventListener('hashchange',open);open()
+all('#get,.card .dl').forEach(l=>l.addEventListener('click',()=>{const c=all('.card').find(c=>[...c.querySelectorAll('.dl')].some(x=>x.href==l.href));if(c)location.hash=c.id}))
+const lang=$('.lang')
+d.addEventListener('click',e=>{if(!lang.contains(e.target))lang.open=false})
+d.addEventListener('keydown',e=>{if(e.key=='Escape'&&lang.open){lang.open=false;lang.firstChild.focus()}})
 })(document)
