@@ -5,13 +5,6 @@
   "description": "Free, open-source app to control the NAD C 338 amplifier over Wi-Fi from an Android phone or a computer: volume, sources, standby. No ads, no account.",
   "headline": "The front panel of your NAD C 338, on your phone and computer",
   "intro": "<strong>Remote for NAD C 338</strong> is a free app for Android, Windows, Mac and Linux that controls the amplifier over your home network.",
-  "demo": "Go on, turn the knob. This is a demo: it is not connected to an amp.",
-  "finish": "Finish",
-  "finishes": [
-   "Graphite",
-   "Pure black",
-   "Light"
-  ],
   "features_title": "What it does",
   "features": [
    [
@@ -27,16 +20,8 @@
     "A slip of the finger never gets too loud."
    ],
    [
-    "Your phone’s volume buttons",
-    "They control the amp, even with the screen off if you wish."
-   ],
-   [
-    "Mouse and keyboard",
-    "On a computer: wheel over the knob, arrow keys for the volume, M to mute."
-   ],
-   [
-    "On every screen",
-    "Phones and tablets, portrait and landscape. In English and French."
+    "Real buttons and the wheel",
+    "Your phone’s volume buttons, or the mouse wheel and keyboard on a computer."
    ]
   ],
   "screens": [
@@ -54,8 +39,6 @@
    "You can also add the amp by its address."
   ],
   "star_title": "Do you like it?",
-  "star": "The app is free and has no ads. If it is useful to you, a star on GitHub helps other people find it. A free GitHub account is all it takes.",
-  "source_title": "Open source",
   "license": "GPL-3.0.",
   "source_links": [
    "Source code",
@@ -96,7 +79,8 @@
   "steps": "First start",
   "untested": "Not tested with an amp yet.",
   "no_ios": "There is no version for iPhone or iPad.",
-  "star_button": "Star it on GitHub"
+  "star_button": "Star it on GitHub",
+  "app_languages": "The app is in English and French."
  },
  "fr": {
   "name": "Français",
@@ -104,13 +88,6 @@
   "description": "Application gratuite et open source pour piloter l’ampli NAD C 338 en Wi-Fi depuis un téléphone Android ou un ordinateur : volume, sources, veille. Sans pub ni compte.",
   "headline": "La façade de votre NAD C 338, sur votre téléphone et votre ordinateur",
   "intro": "<strong>Remote for NAD C 338</strong> est une application gratuite pour Android, Windows, Mac et Linux qui pilote l’ampli par le réseau de la maison.",
-  "demo": "Tournez le bouton, pour voir. C’est une démo : elle n’est reliée à aucun ampli.",
-  "finish": "Finition",
-  "finishes": [
-   "Graphite",
-   "Noir pur",
-   "Clair"
-  ],
   "features_title": "Ce qu’elle fait",
   "features": [
    [
@@ -126,16 +103,8 @@
     "Pour éviter les mauvaises surprises."
    ],
    [
-    "Les touches de volume du téléphone",
-    "Elles pilotent l’ampli, même écran éteint si vous le souhaitez."
-   ],
-   [
-    "Souris et clavier",
-    "Sur ordinateur : molette sur le bouton de volume, flèches pour le volume, M pour couper le son."
-   ],
-   [
-    "Sur tous les écrans",
-    "Téléphones et tablettes, portrait et paysage. En français et en anglais."
+    "Vraies touches et molette",
+    "Les touches de volume du téléphone, ou la molette et le clavier de l’ordinateur."
    ]
   ],
   "screens": [
@@ -153,8 +122,6 @@
    "Vous pouvez aussi ajouter l’ampli par son adresse."
   ],
   "star_title": "Elle vous plaît ?",
-  "star": "L’app est gratuite et sans pub. Si elle vous est utile, une étoile sur GitHub aide d’autres personnes à la trouver. Il suffit d’un compte GitHub gratuit.",
-  "source_title": "Open source",
   "license": "Licence GPL-3.0.",
   "source_links": [
    "Code source",
@@ -195,7 +162,8 @@
   "steps": "Première ouverture",
   "untested": "Pas encore testé avec un ampli.",
   "no_ios": "Il n’y a pas de version pour iPhone ou iPad.",
-  "star_button": "Mettre une étoile sur GitHub"
+  "star_button": "Mettre une étoile sur GitHub",
+  "app_languages": "L’app est en français et en anglais."
  },
  "de": {
   "name": "Deutsch",
@@ -203,13 +171,6 @@
   "description": "Kostenlose Open-Source-App, die den Verstärker NAD C 338 per WLAN vom Android-Telefon oder Computer aus steuert: Lautstärke, Quellen, Standby. Ohne Werbung, ohne Konto.",
   "headline": "Die Front Ihres NAD C 338, auf Telefon und Computer",
   "intro": "<strong>Remote for NAD C 338</strong> ist eine kostenlose App für Android, Windows, Mac und Linux, die den Verstärker über Ihr Heimnetz steuert.",
-  "demo": "Drehen Sie ruhig am Knopf. Dies ist eine Demo, sie ist mit keinem Verstärker verbunden.",
-  "finish": "Ausführung",
-  "finishes": [
-   "Graphit",
-   "Tiefschwarz",
-   "Hell"
-  ],
   "features_title": "Was sie kann",
   "features": [
    [
@@ -225,16 +186,8 @@
     "Damit es nicht versehentlich zu laut wird."
    ],
    [
-    "Lautstärketasten des Telefons",
-    "Sie steuern den Verstärker, auf Wunsch auch bei ausgeschaltetem Bildschirm."
-   ],
-   [
-    "Maus und Tastatur",
-    "Am Computer: Mausrad über dem Lautstärkeregler, Pfeiltasten für die Lautstärke, M zum Stummschalten."
-   ],
-   [
-    "Auf jedem Bildschirm",
-    "Telefone und Tablets, Hoch- und Querformat. Die App selbst gibt es auf Englisch und Französisch."
+    "Echte Tasten und Mausrad",
+    "Die Lautstärketasten des Telefons oder Mausrad und Tastatur am Computer."
    ]
   ],
   "screens": [
@@ -252,8 +205,6 @@
    "Sie können den Verstärker auch über seine Adresse hinzufügen."
   ],
   "star_title": "Gefällt Ihnen die App?",
-  "star": "Die App ist kostenlos und werbefrei. Wenn sie Ihnen nützt, hilft ein Stern auf GitHub anderen, sie zu finden. Ein kostenloses GitHub-Konto genügt.",
-  "source_title": "Open Source",
   "license": "Lizenz GPL-3.0.",
   "source_links": [
    "Quellcode",
@@ -294,7 +245,8 @@
   "steps": "Erster Start",
   "untested": "Noch nicht mit einem Verstärker getestet.",
   "no_ios": "Für iPhone und iPad gibt es keine Version.",
-  "star_button": "Stern auf GitHub geben"
+  "star_button": "Stern auf GitHub geben",
+  "app_languages": "Die App gibt es auf Englisch und Französisch."
  },
  "es": {
   "name": "Español",
@@ -302,13 +254,6 @@
   "description": "Aplicación gratuita y de código abierto para controlar el amplificador NAD C 338 por wifi desde un teléfono Android o un ordenador: volumen, fuentes, reposo. Sin anuncios ni cuenta.",
   "headline": "El frontal de su NAD C 338, en su teléfono y su ordenador",
   "intro": "<strong>Remote for NAD C 338</strong> es una aplicación gratuita para Android, Windows, Mac y Linux que controla el amplificador a través de la red de casa.",
-  "demo": "Gire el mando y pruebe. Es una demostración: no está conectada a ningún amplificador.",
-  "finish": "Acabado",
-  "finishes": [
-   "Grafito",
-   "Negro puro",
-   "Claro"
-  ],
   "features_title": "Qué hace",
   "features": [
    [
@@ -324,16 +269,8 @@
     "Para evitar sustos."
    ],
    [
-    "Los botones de volumen del teléfono",
-    "Controlan el amplificador, incluso con la pantalla apagada si lo desea."
-   ],
-   [
-    "Ratón y teclado",
-    "En el ordenador: rueda sobre el mando, flechas para el volumen, M para silenciar."
-   ],
-   [
-    "En todas las pantallas",
-    "Teléfonos y tabletas, en vertical y horizontal. La aplicación está en inglés y francés."
+    "Botones reales y rueda",
+    "Los botones de volumen del teléfono, o la rueda y el teclado del ordenador."
    ]
   ],
   "screens": [
@@ -351,8 +288,6 @@
    "También puede añadir el amplificador por su dirección."
   ],
   "star_title": "¿Le gusta?",
-  "star": "La aplicación es gratuita y no tiene anuncios. Si le resulta útil, una estrella en GitHub ayuda a que otras personas la encuentren. Basta con una cuenta gratuita de GitHub.",
-  "source_title": "Código abierto",
   "license": "Licencia GPL-3.0.",
   "source_links": [
    "Código fuente",
@@ -393,7 +328,8 @@
   "steps": "Primer inicio",
   "untested": "Aún no se ha probado con un amplificador.",
   "no_ios": "No hay versión para iPhone ni iPad.",
-  "star_button": "Dar una estrella en GitHub"
+  "star_button": "Dar una estrella en GitHub",
+  "app_languages": "La aplicación está en inglés y francés."
  },
  "it": {
   "name": "Italiano",
@@ -401,13 +337,6 @@
   "description": "App gratuita e open source per controllare l’amplificatore NAD C 338 via Wi-Fi da un telefono Android o da un computer: volume, sorgenti, standby. Senza pubblicità né account.",
   "headline": "Il frontale del vostro NAD C 338, sul telefono e sul computer",
   "intro": "<strong>Remote for NAD C 338</strong> è un’app gratuita per Android, Windows, Mac e Linux che controlla l’amplificatore tramite la rete di casa.",
-  "demo": "Provate a girare la manopola. È una demo: non è collegata a nessun amplificatore.",
-  "finish": "Finitura",
-  "finishes": [
-   "Grafite",
-   "Nero puro",
-   "Chiara"
-  ],
   "features_title": "Che cosa fa",
   "features": [
    [
@@ -423,16 +352,8 @@
     "Per evitare brutte sorprese."
    ],
    [
-    "I tasti volume del telefono",
-    "Controllano l’amplificatore, anche a schermo spento se lo desiderate."
-   ],
-   [
-    "Mouse e tastiera",
-    "Al computer: rotellina sulla manopola, frecce per il volume, M per il muto."
-   ],
-   [
-    "Su ogni schermo",
-    "Telefoni e tablet, in verticale e in orizzontale. L’app è in inglese e francese."
+    "Tasti veri e rotellina",
+    "I tasti volume del telefono, oppure la rotellina e la tastiera del computer."
    ]
   ],
   "screens": [
@@ -450,8 +371,6 @@
    "Potete anche aggiungere l’amplificatore tramite il suo indirizzo."
   ],
   "star_title": "Vi piace?",
-  "star": "L’app è gratuita e senza pubblicità. Se vi è utile, una stella su GitHub aiuta altre persone a trovarla. Basta un account GitHub gratuito.",
-  "source_title": "Open source",
   "license": "Licenza GPL-3.0.",
   "source_links": [
    "Codice sorgente",
@@ -492,7 +411,8 @@
   "steps": "Primo avvio",
   "untested": "Non ancora provata con un amplificatore.",
   "no_ios": "Non esiste una versione per iPhone o iPad.",
-  "star_button": "Metti una stella su GitHub"
+  "star_button": "Metti una stella su GitHub",
+  "app_languages": "L’app è in inglese e francese."
  },
  "nl": {
   "name": "Nederlands",
@@ -500,13 +420,6 @@
   "description": "Gratis opensource-app om de NAD C 338-versterker via wifi te bedienen vanaf een Android-telefoon of computer: volume, bronnen, stand-by. Zonder reclame of account.",
   "headline": "Het voorpaneel van uw NAD C 338, op telefoon en computer",
   "intro": "<strong>Remote for NAD C 338</strong> is een gratis app voor Android, Windows, Mac en Linux die de versterker via uw thuisnetwerk bedient.",
-  "demo": "Draai gerust aan de knop. Dit is een demo: er is geen versterker aan gekoppeld.",
-  "finish": "Afwerking",
-  "finishes": [
-   "Grafiet",
-   "Diepzwart",
-   "Licht"
-  ],
   "features_title": "Wat de app doet",
   "features": [
    [
@@ -522,16 +435,8 @@
     "Zo gaat het nooit per ongeluk te hard."
    ],
    [
-    "De volumeknoppen van de telefoon",
-    "Ze bedienen de versterker, desgewenst ook met het scherm uit."
-   ],
-   [
-    "Muis en toetsenbord",
-    "Op de computer: muiswiel boven de volumeknop, pijltoetsen voor het volume, M om te dempen."
-   ],
-   [
-    "Op elk scherm",
-    "Telefoons en tablets, staand en liggend. De app zelf is in het Engels en Frans."
+    "Echte knoppen en muiswiel",
+    "De volumeknoppen van de telefoon, of het muiswiel en toetsenbord van de computer."
    ]
   ],
   "screens": [
@@ -549,8 +454,6 @@
    "U kunt de versterker ook via het adres toevoegen."
   ],
   "star_title": "Bevalt de app?",
-  "star": "De app is gratis en zonder reclame. Hebt u er iets aan, dan helpt een ster op GitHub anderen om de app te vinden. Een gratis GitHub-account is genoeg.",
-  "source_title": "Open source",
   "license": "Licentie GPL-3.0.",
   "source_links": [
    "Broncode",
@@ -591,7 +494,8 @@
   "steps": "Eerste keer openen",
   "untested": "Nog niet met een versterker getest.",
   "no_ios": "Er is geen versie voor iPhone of iPad.",
-  "star_button": "Geef een ster op GitHub"
+  "star_button": "Geef een ster op GitHub",
+  "app_languages": "De app is in het Engels en Frans."
  },
  "zh": {
   "name": "简体中文",
@@ -599,13 +503,6 @@
   "description": "免费开源的应用，可用安卓手机或电脑通过 Wi-Fi 控制 NAD C 338 功放：音量、音源、待机。无广告，无需账号。",
   "headline": "NAD C 338 的前面板，就在您的手机和电脑上",
   "intro": "<strong>Remote for NAD C 338</strong> 是一款免费应用，支持安卓、Windows、Mac 和 Linux，通过家庭网络控制功放。",
-  "demo": "转动旋钮试试看。这只是演示，并未连接任何功放。",
-  "finish": "外观",
-  "finishes": [
-   "石墨灰",
-   "纯黑",
-   "浅色"
-  ],
   "features_title": "功能",
   "features": [
    [
@@ -621,16 +518,8 @@
     "避免误触导致音量过大。"
    ],
    [
-    "手机音量键",
-    "可直接控制功放，也可设置为熄屏时仍然有效。"
-   ],
-   [
-    "鼠标和键盘",
-    "在电脑上：在音量旋钮上滚动滚轮，用方向键调节音量，按 M 键静音。"
-   ],
-   [
-    "适配各种屏幕",
-    "手机和平板，竖屏和横屏。应用界面目前只有英文和法文。"
+    "实体按键与滚轮",
+    "手机音量键，或电脑上的鼠标滚轮和键盘。"
    ]
   ],
   "screens": [
@@ -648,8 +537,6 @@
    "也可以通过地址手动添加功放。"
   ],
   "star_title": "喜欢这款应用吗？",
-  "star": "本应用免费且无广告。如果它对您有帮助，欢迎在 GitHub 上点一颗星，让更多人找到它。只需一个免费的 GitHub 账号。",
-  "source_title": "开源",
   "license": "GPL-3.0 许可证。",
   "source_links": [
    "源代码",
@@ -690,6 +577,7 @@
   "steps": "首次打开",
   "untested": "尚未连接功放实测。",
   "no_ios": "没有 iPhone 或 iPad 版本。",
-  "star_button": "在 GitHub 上点一颗星"
+  "star_button": "在 GitHub 上点一颗星",
+  "app_languages": "应用界面目前只有英文和法文。"
  }
 }
