@@ -5,27 +5,28 @@
   "description": "Free, open-source app to control the NAD C 338 amplifier over Wi-Fi from an Android phone or a computer: volume, sources, standby. No ads, no account.",
   "headline": "The front panel of your NAD C 338, on your phone and computer",
   "intro": "<strong>Remote for NAD C 338</strong> is a free app for Android, Windows, Mac and Linux that controls the amplifier over your home network.",
-  "download": "Download for Android",
-  "download_note": "Signed APK, Android 8 or newer. Free, no ads, no account, no tracking.",
-  "demo": "Go on, turn the knob. This is a demo: it is not connected to an amp.",
-  "finish": "Finish",
-  "finishes": [
-   "Graphite",
-   "Pure black",
-   "Light"
-  ],
   "features_title": "What it does",
   "features": [
-   "Power, volume, mute, bass EQ and all the sources of the C 338",
-   "Finds the amp on your network by itself",
-   "Volume limit, so a slip of the finger never gets too loud",
-   "Phone volume buttons control the amp, even with the screen off if you wish",
-   "On a computer: mouse wheel over the knob, arrow keys for the volume, M to mute",
-   "Phones and tablets, portrait and landscape, English and French"
+   [
+    "The whole front panel",
+    "Power, volume, mute, bass EQ and all the sources of the C 338."
+   ],
+   [
+    "Finds the amp by itself",
+    "It searches your home network, with nothing to set up."
+   ],
+   [
+    "Volume limit",
+    "A slip of the finger never gets too loud."
+   ],
+   [
+    "Real buttons and the wheel",
+    "Your phone’s volume buttons, or the mouse wheel and keyboard on a computer."
+   ]
   ],
   "screens": [
+   "Window on a computer, light finish",
    "Remote with one button per source",
-   "Light finish",
    "Settings"
   ],
   "amp_title": "Does it work with my amp?",
@@ -38,8 +39,6 @@
    "You can also add the amp by its address."
   ],
   "star_title": "Do you like it?",
-  "star": "The app is free and has no ads. If it is useful to you, <a>a star on GitHub</a> helps other people find it. A free GitHub account is all it takes.",
-  "source_title": "Open source",
   "license": "GPL-3.0.",
   "source_links": [
    "Source code",
@@ -47,50 +46,70 @@
    "questions and bugs"
   ],
   "legal": "Unofficial. Not affiliated with, endorsed by or sponsored by NAD Electronics or Lenbrook. “NAD” is their trademark, used here only to say which amplifiers the app is for.",
-  "download_computer": "For computers",
-  "computer_title": "On a computer",
-  "computer": [
+  "systems": [
    [
+    "Android",
+    "Android 8 or newer, phones and tablets",
+    "Open the downloaded file. Android asks whether your browser may install apps: allow it, then tap <b>Install</b>."
+   ],
+   [
+    "Windows",
     "Windows 10 or 11",
     "The first time, Windows may show a warning because the app has no paid certificate: choose <b>More info</b>, then <b>Run anyway</b>. On some Windows 11 computers, Smart App Control blocks it altogether."
    ],
    [
-    "Mac with Apple silicon, macOS 13 or newer",
-    "Open the app once, then choose <b>Open Anyway</b> in System Settings &gt; Privacy &amp; Security, and allow access to the local network. Not tested with an amp yet."
+    "Mac",
+    "Apple silicon, macOS 13 or newer",
+    "Open the app once, then choose <b>Open Anyway</b> in System Settings &gt; Privacy &amp; Security, and allow access to the local network."
    ],
    [
-    "Linux, 64-bit",
-    ".deb for Debian, Ubuntu and Mint, .tar.gz for the others. Not tested with an amp yet."
+    "Linux",
+    "64-bit. .deb for Debian, Ubuntu and Mint, .tar.gz for the others.",
+    ""
    ]
-  ]
+  ],
+  "get": "Download for {}",
+  "other": "Other devices",
+  "note": "Free, no ads, no account, no tracking.",
+  "nav": [
+   "Download",
+   "Help"
+  ],
+  "download_title": "Download",
+  "steps": "First start",
+  "untested": "Not tested with an amp yet.",
+  "no_ios": "There is no version for iPhone or iPad.",
+  "star_button": "Star it on GitHub",
+  "app_languages": "The app is in English and French."
  },
  "fr": {
   "name": "Français",
   "title": "Remote for NAD C 338 : télécommande gratuite pour Android, Windows, Mac et Linux",
   "description": "Application gratuite et open source pour piloter l’ampli NAD C 338 en Wi-Fi depuis un téléphone Android ou un ordinateur : volume, sources, veille. Sans pub ni compte.",
-  "headline": "La façade de votre NAD C 338, sur votre téléphone et votre ordinateur",
+  "headline": "La façade de votre NAD C 338, sur votre téléphone et votre ordinateur",
   "intro": "<strong>Remote for NAD C 338</strong> est une application gratuite pour Android, Windows, Mac et Linux qui pilote l’ampli par le réseau de la maison.",
-  "download": "Télécharger pour Android",
-  "download_note": "APK signé, Android 8 ou plus récent. Gratuit, sans pub, sans compte, sans pistage.",
-  "demo": "Tournez le bouton, pour voir. C’est une démo : elle n’est reliée à aucun ampli.",
-  "finish": "Finition",
-  "finishes": [
-   "Graphite",
-   "Noir pur",
-   "Clair"
-  ],
   "features_title": "Ce qu’elle fait",
   "features": [
-   "Marche, volume, sourdine, Bass EQ et toutes les sources du C 338",
-   "Trouve l’ampli toute seule sur le réseau",
-   "Limite de volume, pour éviter les mauvaises surprises",
-   "Les touches de volume du téléphone pilotent l’ampli, même écran éteint si vous le souhaitez",
-   "Sur ordinateur : molette sur le bouton de volume, flèches pour le volume, M pour couper le son",
-   "Téléphones et tablettes, portrait et paysage, français et anglais"
+   [
+    "Toute la façade",
+    "Marche, volume, sourdine, Bass EQ et toutes les sources du C 338."
+   ],
+   [
+    "Trouve l’ampli toute seule",
+    "Elle cherche sur le réseau de la maison, sans rien à régler."
+   ],
+   [
+    "Limite de volume",
+    "Pour éviter les mauvaises surprises."
+   ],
+   [
+    "Vraies touches et molette",
+    "Les touches de volume du téléphone, ou la molette et le clavier de l’ordinateur."
+   ]
   ],
   "screens": [
+   "Fenêtre sur ordinateur, finition claire",
    "Télécommande avec un bouton par source",
-   "Finition claire",
    "Réglages"
   ],
   "amp_title": "Et avec mon ampli ?",
@@ -103,8 +122,6 @@
    "Vous pouvez aussi ajouter l’ampli par son adresse."
   ],
   "star_title": "Elle vous plaît ?",
-  "star": "L’app est gratuite et sans pub. Si elle vous est utile, <a>une étoile sur GitHub</a> aide d’autres personnes à la trouver. Il suffit d’un compte GitHub gratuit.",
-  "source_title": "Open source",
   "license": "Licence GPL-3.0.",
   "source_links": [
    "Code source",
@@ -112,22 +129,41 @@
    "questions et bugs"
   ],
   "legal": "Application non officielle, sans lien avec NAD Electronics ni Lenbrook. « NAD » est leur marque, citée ici uniquement pour indiquer les amplis concernés.",
-  "download_computer": "Pour ordinateur",
-  "computer_title": "Sur ordinateur",
-  "computer": [
+  "systems": [
    [
+    "Android",
+    "Android 8 ou plus récent, téléphones et tablettes",
+    "Ouvrez le fichier téléchargé. Android demande si votre navigateur peut installer des applications : autorisez-le, puis touchez <b>Installer</b>."
+   ],
+   [
+    "Windows",
     "Windows 10 ou 11",
     "La première fois, Windows peut afficher un avertissement, car l’app n’a pas de certificat payant : choisissez <b>Informations complémentaires</b>, puis <b>Exécuter quand même</b>. Sur certains PC Windows 11, Smart App Control la bloque complètement."
    ],
    [
-    "Mac à puce Apple, macOS 13 ou plus récent",
-    "Ouvrez l’app une première fois, puis choisissez <b>Ouvrir quand même</b> dans Réglages Système &gt; Confidentialité et sécurité, et autorisez l’accès au réseau local. Pas encore testé avec un ampli."
+    "Mac",
+    "Puce Apple, macOS 13 ou plus récent",
+    "Ouvrez l’app une première fois, puis choisissez <b>Ouvrir quand même</b> dans Réglages Système &gt; Confidentialité et sécurité, et autorisez l’accès au réseau local."
    ],
    [
-    "Linux 64 bits",
-    ".deb pour Debian, Ubuntu et Mint, .tar.gz pour les autres. Pas encore testé avec un ampli."
+    "Linux",
+    "64 bits. .deb pour Debian, Ubuntu et Mint, .tar.gz pour les autres.",
+    ""
    ]
-  ]
+  ],
+  "get": "Télécharger pour {}",
+  "other": "Autres appareils",
+  "note": "Gratuit, sans pub, sans compte, sans pistage.",
+  "nav": [
+   "Télécharger",
+   "Aide"
+  ],
+  "download_title": "Télécharger",
+  "steps": "Première ouverture",
+  "untested": "Pas encore testé avec un ampli.",
+  "no_ios": "Il n’y a pas de version pour iPhone ou iPad.",
+  "star_button": "Mettre une étoile sur GitHub",
+  "app_languages": "L’app est en français et en anglais."
  },
  "de": {
   "name": "Deutsch",
@@ -135,27 +171,28 @@
   "description": "Kostenlose Open-Source-App, die den Verstärker NAD C 338 per WLAN vom Android-Telefon oder Computer aus steuert: Lautstärke, Quellen, Standby. Ohne Werbung, ohne Konto.",
   "headline": "Die Front Ihres NAD C 338, auf Telefon und Computer",
   "intro": "<strong>Remote for NAD C 338</strong> ist eine kostenlose App für Android, Windows, Mac und Linux, die den Verstärker über Ihr Heimnetz steuert.",
-  "download": "Für Android herunterladen",
-  "download_note": "Signierte APK, Android 8 oder neuer. Kostenlos, ohne Werbung, ohne Konto, ohne Tracking.",
-  "demo": "Drehen Sie ruhig am Knopf. Dies ist eine Demo, sie ist mit keinem Verstärker verbunden.",
-  "finish": "Ausführung",
-  "finishes": [
-   "Graphit",
-   "Tiefschwarz",
-   "Hell"
-  ],
   "features_title": "Was sie kann",
   "features": [
-   "Ein/Aus, Lautstärke, Stummschaltung, Bass EQ und alle Quellen des C 338",
-   "Findet den Verstärker selbst im Netzwerk",
-   "Lautstärkebegrenzung, damit es nicht versehentlich zu laut wird",
-   "Die Lautstärketasten des Telefons steuern den Verstärker, auf Wunsch auch bei ausgeschaltetem Bildschirm",
-   "Am Computer: Mausrad über dem Lautstärkeregler, Pfeiltasten für die Lautstärke, M zum Stummschalten",
-   "Für Telefone und Tablets, im Hoch- und Querformat; die App selbst gibt es auf Englisch und Französisch"
+   [
+    "Die ganze Frontplatte",
+    "Ein/Aus, Lautstärke, Stummschaltung, Bass EQ und alle Quellen des C 338."
+   ],
+   [
+    "Findet den Verstärker selbst",
+    "Sie sucht im Heimnetz, ganz ohne Einrichtung."
+   ],
+   [
+    "Lautstärkebegrenzung",
+    "Damit es nicht versehentlich zu laut wird."
+   ],
+   [
+    "Echte Tasten und Mausrad",
+    "Die Lautstärketasten des Telefons oder Mausrad und Tastatur am Computer."
+   ]
   ],
   "screens": [
+   "Fenster am Computer, helle Ausführung",
    "Fernbedienung mit einer Taste pro Quelle",
-   "Helle Ausführung",
    "Einstellungen"
   ],
   "amp_title": "Funktioniert sie mit meinem Verstärker?",
@@ -168,8 +205,6 @@
    "Sie können den Verstärker auch über seine Adresse hinzufügen."
   ],
   "star_title": "Gefällt Ihnen die App?",
-  "star": "Die App ist kostenlos und werbefrei. Wenn sie Ihnen nützt, hilft <a>ein Stern auf GitHub</a> anderen, sie zu finden. Ein kostenloses GitHub-Konto genügt.",
-  "source_title": "Open Source",
   "license": "Lizenz GPL-3.0.",
   "source_links": [
    "Quellcode",
@@ -177,22 +212,41 @@
    "Fragen und Fehler"
   ],
   "legal": "Inoffizielle App, ohne Verbindung zu NAD Electronics oder Lenbrook. „NAD“ ist deren Marke und wird hier nur genannt, um die passenden Verstärker anzugeben.",
-  "download_computer": "Für Computer",
-  "computer_title": "Am Computer",
-  "computer": [
+  "systems": [
    [
+    "Android",
+    "Android 8 oder neuer, Telefone und Tablets",
+    "Öffnen Sie die heruntergeladene Datei. Android fragt, ob Ihr Browser Apps installieren darf: Erlauben Sie es und tippen Sie auf <b>Installieren</b>."
+   ],
+   [
+    "Windows",
     "Windows 10 oder 11",
     "Beim ersten Start kann Windows warnen, weil die App kein kostenpflichtiges Zertifikat hat: Wählen Sie <b>Weitere Informationen</b>, dann <b>Trotzdem ausführen</b>. Auf manchen Windows-11-Computern blockiert Smart App Control die App ganz."
    ],
    [
-    "Mac mit Apple-Chip, macOS 13 oder neuer",
-    "Öffnen Sie die App einmal, wählen Sie dann <b>Dennoch öffnen</b> in Systemeinstellungen &gt; Datenschutz &amp; Sicherheit und erlauben Sie den Zugriff auf das lokale Netzwerk. Noch nicht mit einem Verstärker getestet."
+    "Mac",
+    "Apple-Chip, macOS 13 oder neuer",
+    "Öffnen Sie die App einmal, wählen Sie dann <b>Dennoch öffnen</b> in Systemeinstellungen &gt; Datenschutz &amp; Sicherheit und erlauben Sie den Zugriff auf das lokale Netzwerk."
    ],
    [
-    "Linux, 64 Bit",
-    ".deb für Debian, Ubuntu und Mint, .tar.gz für die übrigen. Noch nicht mit einem Verstärker getestet."
+    "Linux",
+    "64 Bit. .deb für Debian, Ubuntu und Mint, .tar.gz für die übrigen.",
+    ""
    ]
-  ]
+  ],
+  "get": "Für {} herunterladen",
+  "other": "Andere Geräte",
+  "note": "Kostenlos, ohne Werbung, ohne Konto, ohne Tracking.",
+  "nav": [
+   "Download",
+   "Hilfe"
+  ],
+  "download_title": "Download",
+  "steps": "Erster Start",
+  "untested": "Noch nicht mit einem Verstärker getestet.",
+  "no_ios": "Für iPhone und iPad gibt es keine Version.",
+  "star_button": "Stern auf GitHub geben",
+  "app_languages": "Die App gibt es auf Englisch und Französisch."
  },
  "es": {
   "name": "Español",
@@ -200,27 +254,28 @@
   "description": "Aplicación gratuita y de código abierto para controlar el amplificador NAD C 338 por wifi desde un teléfono Android o un ordenador: volumen, fuentes, reposo. Sin anuncios ni cuenta.",
   "headline": "El frontal de su NAD C 338, en su teléfono y su ordenador",
   "intro": "<strong>Remote for NAD C 338</strong> es una aplicación gratuita para Android, Windows, Mac y Linux que controla el amplificador a través de la red de casa.",
-  "download": "Descargar para Android",
-  "download_note": "APK firmado, Android 8 o posterior. Gratis, sin anuncios, sin cuenta, sin rastreo.",
-  "demo": "Gire el mando y pruebe. Es una demostración: no está conectada a ningún amplificador.",
-  "finish": "Acabado",
-  "finishes": [
-   "Grafito",
-   "Negro puro",
-   "Claro"
-  ],
   "features_title": "Qué hace",
   "features": [
-   "Encendido, volumen, silencio, Bass EQ y todas las fuentes del C 338",
-   "Encuentra el amplificador en la red por sí sola",
-   "Límite de volumen, para evitar sustos",
-   "Los botones de volumen del teléfono controlan el amplificador, incluso con la pantalla apagada si lo desea",
-   "En el ordenador: rueda del ratón sobre el mando, flechas para el volumen, M para silenciar",
-   "Teléfonos y tabletas, en vertical y horizontal; la aplicación está en inglés y francés"
+   [
+    "Todo el panel frontal",
+    "Encendido, volumen, silencio, Bass EQ y todas las fuentes del C 338."
+   ],
+   [
+    "Encuentra el amplificador sola",
+    "Lo busca en la red de casa, sin nada que configurar."
+   ],
+   [
+    "Límite de volumen",
+    "Para evitar sustos."
+   ],
+   [
+    "Botones reales y rueda",
+    "Los botones de volumen del teléfono, o la rueda y el teclado del ordenador."
+   ]
   ],
   "screens": [
+   "Ventana en el ordenador, acabado claro",
    "Mando con un botón por fuente",
-   "Acabado claro",
    "Ajustes"
   ],
   "amp_title": "¿Funciona con mi amplificador?",
@@ -233,8 +288,6 @@
    "También puede añadir el amplificador por su dirección."
   ],
   "star_title": "¿Le gusta?",
-  "star": "La aplicación es gratuita y no tiene anuncios. Si le resulta útil, <a>una estrella en GitHub</a> ayuda a que otras personas la encuentren. Basta con una cuenta gratuita de GitHub.",
-  "source_title": "Código abierto",
   "license": "Licencia GPL-3.0.",
   "source_links": [
    "Código fuente",
@@ -242,22 +295,41 @@
    "preguntas y errores"
   ],
   "legal": "Aplicación no oficial, sin relación con NAD Electronics ni Lenbrook. «NAD» es su marca, citada aquí solo para indicar los amplificadores compatibles.",
-  "download_computer": "Para ordenador",
-  "computer_title": "En el ordenador",
-  "computer": [
+  "systems": [
    [
+    "Android",
+    "Android 8 o posterior, teléfonos y tabletas",
+    "Abra el archivo descargado. Android pregunta si su navegador puede instalar aplicaciones: permítalo y toque <b>Instalar</b>."
+   ],
+   [
+    "Windows",
     "Windows 10 u 11",
     "La primera vez, Windows puede mostrar una advertencia porque la aplicación no tiene un certificado de pago: elija <b>Más información</b> y luego <b>Ejecutar de todas formas</b>. En algunos ordenadores con Windows 11, Smart App Control la bloquea por completo."
    ],
    [
-    "Mac con chip de Apple, macOS 13 o posterior",
-    "Abra la aplicación una vez, elija después <b>Abrir igualmente</b> en Ajustes del Sistema &gt; Privacidad y seguridad y permita el acceso a la red local. Aún no se ha probado con un amplificador."
+    "Mac",
+    "Chip de Apple, macOS 13 o posterior",
+    "Abra la aplicación una vez, elija después <b>Abrir igualmente</b> en Ajustes del Sistema &gt; Privacidad y seguridad y permita el acceso a la red local."
    ],
    [
-    "Linux de 64 bits",
-    ".deb para Debian, Ubuntu y Mint, .tar.gz para las demás. Aún no se ha probado con un amplificador."
+    "Linux",
+    "64 bits. .deb para Debian, Ubuntu y Mint, .tar.gz para las demás.",
+    ""
    ]
-  ]
+  ],
+  "get": "Descargar para {}",
+  "other": "Otros dispositivos",
+  "note": "Gratis, sin anuncios, sin cuenta, sin rastreo.",
+  "nav": [
+   "Descargar",
+   "Ayuda"
+  ],
+  "download_title": "Descargar",
+  "steps": "Primer inicio",
+  "untested": "Aún no se ha probado con un amplificador.",
+  "no_ios": "No hay versión para iPhone ni iPad.",
+  "star_button": "Dar una estrella en GitHub",
+  "app_languages": "La aplicación está en inglés y francés."
  },
  "it": {
   "name": "Italiano",
@@ -265,27 +337,28 @@
   "description": "App gratuita e open source per controllare l’amplificatore NAD C 338 via Wi-Fi da un telefono Android o da un computer: volume, sorgenti, standby. Senza pubblicità né account.",
   "headline": "Il frontale del vostro NAD C 338, sul telefono e sul computer",
   "intro": "<strong>Remote for NAD C 338</strong> è un’app gratuita per Android, Windows, Mac e Linux che controlla l’amplificatore tramite la rete di casa.",
-  "download": "Scarica per Android",
-  "download_note": "APK firmato, Android 8 o successivo. Gratis, senza pubblicità, senza account, senza tracciamento.",
-  "demo": "Provate a girare la manopola. È una demo: non è collegata a nessun amplificatore.",
-  "finish": "Finitura",
-  "finishes": [
-   "Grafite",
-   "Nero puro",
-   "Chiara"
-  ],
   "features_title": "Che cosa fa",
   "features": [
-   "Accensione, volume, muto, Bass EQ e tutte le sorgenti del C 338",
-   "Trova da sola l’amplificatore nella rete",
-   "Limite di volume, per evitare brutte sorprese",
-   "I tasti volume del telefono controllano l’amplificatore, anche a schermo spento se lo desiderate",
-   "Al computer: rotellina del mouse sulla manopola, frecce per il volume, M per il muto",
-   "Telefoni e tablet, in verticale e in orizzontale; l’app è in inglese e francese"
+   [
+    "Tutto il frontale",
+    "Accensione, volume, muto, Bass EQ e tutte le sorgenti del C 338."
+   ],
+   [
+    "Trova da sola l’amplificatore",
+    "Lo cerca nella rete di casa, senza nulla da configurare."
+   ],
+   [
+    "Limite di volume",
+    "Per evitare brutte sorprese."
+   ],
+   [
+    "Tasti veri e rotellina",
+    "I tasti volume del telefono, oppure la rotellina e la tastiera del computer."
+   ]
   ],
   "screens": [
+   "Finestra al computer, finitura chiara",
    "Telecomando con un pulsante per sorgente",
-   "Finitura chiara",
    "Impostazioni"
   ],
   "amp_title": "Funziona con il mio amplificatore?",
@@ -298,8 +371,6 @@
    "Potete anche aggiungere l’amplificatore tramite il suo indirizzo."
   ],
   "star_title": "Vi piace?",
-  "star": "L’app è gratuita e senza pubblicità. Se vi è utile, <a>una stella su GitHub</a> aiuta altre persone a trovarla. Basta un account GitHub gratuito.",
-  "source_title": "Open source",
   "license": "Licenza GPL-3.0.",
   "source_links": [
    "Codice sorgente",
@@ -307,22 +378,41 @@
    "domande e bug"
   ],
   "legal": "App non ufficiale, senza legami con NAD Electronics o Lenbrook. «NAD» è un loro marchio, citato qui solo per indicare gli amplificatori compatibili.",
-  "download_computer": "Per computer",
-  "computer_title": "Al computer",
-  "computer": [
+  "systems": [
    [
+    "Android",
+    "Android 8 o successivo, telefoni e tablet",
+    "Aprite il file scaricato. Android chiede se il browser può installare app: consentitelo, poi toccate <b>Installa</b>."
+   ],
+   [
+    "Windows",
     "Windows 10 o 11",
     "La prima volta Windows può mostrare un avviso, perché l’app non ha un certificato a pagamento: scegliete <b>Ulteriori informazioni</b>, poi <b>Esegui comunque</b>. Su alcuni computer con Windows 11, Smart App Control la blocca del tutto."
    ],
    [
-    "Mac con chip Apple, macOS 13 o successivo",
-    "Aprite l’app una volta, poi scegliete <b>Apri comunque</b> in Impostazioni di Sistema &gt; Privacy e sicurezza e consentite l’accesso alla rete locale. Non ancora provata con un amplificatore."
+    "Mac",
+    "Chip Apple, macOS 13 o successivo",
+    "Aprite l’app una volta, poi scegliete <b>Apri comunque</b> in Impostazioni di Sistema &gt; Privacy e sicurezza e consentite l’accesso alla rete locale."
    ],
    [
-    "Linux a 64 bit",
-    ".deb per Debian, Ubuntu e Mint, .tar.gz per le altre. Non ancora provata con un amplificatore."
+    "Linux",
+    "64 bit. .deb per Debian, Ubuntu e Mint, .tar.gz per le altre.",
+    ""
    ]
-  ]
+  ],
+  "get": "Scarica per {}",
+  "other": "Altri dispositivi",
+  "note": "Gratis, senza pubblicità, senza account, senza tracciamento.",
+  "nav": [
+   "Scarica",
+   "Aiuto"
+  ],
+  "download_title": "Scarica",
+  "steps": "Primo avvio",
+  "untested": "Non ancora provata con un amplificatore.",
+  "no_ios": "Non esiste una versione per iPhone o iPad.",
+  "star_button": "Metti una stella su GitHub",
+  "app_languages": "L’app è in inglese e francese."
  },
  "nl": {
   "name": "Nederlands",
@@ -330,27 +420,28 @@
   "description": "Gratis opensource-app om de NAD C 338-versterker via wifi te bedienen vanaf een Android-telefoon of computer: volume, bronnen, stand-by. Zonder reclame of account.",
   "headline": "Het voorpaneel van uw NAD C 338, op telefoon en computer",
   "intro": "<strong>Remote for NAD C 338</strong> is een gratis app voor Android, Windows, Mac en Linux die de versterker via uw thuisnetwerk bedient.",
-  "download": "Downloaden voor Android",
-  "download_note": "Ondertekende APK, Android 8 of nieuwer. Gratis, zonder reclame, zonder account, zonder tracking.",
-  "demo": "Draai gerust aan de knop. Dit is een demo: er is geen versterker aan gekoppeld.",
-  "finish": "Afwerking",
-  "finishes": [
-   "Grafiet",
-   "Diepzwart",
-   "Licht"
-  ],
   "features_title": "Wat de app doet",
   "features": [
-   "Aan/uit, volume, dempen, Bass EQ en alle bronnen van de C 338",
-   "Vindt de versterker zelf in uw netwerk",
-   "Volumelimiet, zodat het nooit per ongeluk te hard gaat",
-   "De volumeknoppen van de telefoon bedienen de versterker, desgewenst ook met het scherm uit",
-   "Op de computer: muiswiel boven de volumeknop, pijltoetsen voor het volume, M om te dempen",
-   "Telefoons en tablets, staand en liggend; de app zelf is in het Engels en Frans"
+   [
+    "Het hele frontpaneel",
+    "Aan/uit, volume, dempen, Bass EQ en alle bronnen van de C 338."
+   ],
+   [
+    "Vindt de versterker zelf",
+    "De app zoekt in uw thuisnetwerk, zonder iets in te stellen."
+   ],
+   [
+    "Volumelimiet",
+    "Zo gaat het nooit per ongeluk te hard."
+   ],
+   [
+    "Echte knoppen en muiswiel",
+    "De volumeknoppen van de telefoon, of het muiswiel en toetsenbord van de computer."
+   ]
   ],
   "screens": [
+   "Venster op de computer, lichte afwerking",
    "Afstandsbediening met één knop per bron",
-   "Lichte afwerking",
    "Instellingen"
   ],
   "amp_title": "Werkt de app met mijn versterker?",
@@ -363,8 +454,6 @@
    "U kunt de versterker ook via het adres toevoegen."
   ],
   "star_title": "Bevalt de app?",
-  "star": "De app is gratis en zonder reclame. Hebt u er iets aan, dan helpt <a>een ster op GitHub</a> anderen om de app te vinden. Een gratis GitHub-account is genoeg.",
-  "source_title": "Open source",
   "license": "Licentie GPL-3.0.",
   "source_links": [
    "Broncode",
@@ -372,22 +461,41 @@
    "vragen en bugs"
   ],
   "legal": "Onofficiële app, niet verbonden aan NAD Electronics of Lenbrook. ‘NAD’ is hun merk en wordt hier alleen genoemd om aan te geven voor welke versterkers de app is.",
-  "download_computer": "Voor computers",
-  "computer_title": "Op de computer",
-  "computer": [
+  "systems": [
    [
+    "Android",
+    "Android 8 of nieuwer, telefoons en tablets",
+    "Open het gedownloade bestand. Android vraagt of uw browser apps mag installeren: sta dat toe en tik op <b>Installeren</b>."
+   ],
+   [
+    "Windows",
     "Windows 10 of 11",
     "De eerste keer kan Windows waarschuwen, omdat de app geen betaald certificaat heeft: kies <b>Meer informatie</b> en dan <b>Toch uitvoeren</b>. Op sommige computers met Windows 11 blokkeert Smart App Control de app helemaal."
    ],
    [
-    "Mac met Apple-chip, macOS 13 of nieuwer",
-    "Open de app één keer, kies dan <b>Open toch</b> in Systeeminstellingen &gt; Privacy en beveiliging en sta toegang tot het lokale netwerk toe. Nog niet met een versterker getest."
+    "Mac",
+    "Apple-chip, macOS 13 of nieuwer",
+    "Open de app één keer, kies dan <b>Open toch</b> in Systeeminstellingen &gt; Privacy en beveiliging en sta toegang tot het lokale netwerk toe."
    ],
    [
-    "Linux, 64-bits",
-    ".deb voor Debian, Ubuntu en Mint, .tar.gz voor de andere. Nog niet met een versterker getest."
+    "Linux",
+    "64-bits. .deb voor Debian, Ubuntu en Mint, .tar.gz voor de andere.",
+    ""
    ]
-  ]
+  ],
+  "get": "Downloaden voor {}",
+  "other": "Andere apparaten",
+  "note": "Gratis, zonder reclame, zonder account, zonder tracking.",
+  "nav": [
+   "Downloaden",
+   "Hulp"
+  ],
+  "download_title": "Downloaden",
+  "steps": "Eerste keer openen",
+  "untested": "Nog niet met een versterker getest.",
+  "no_ios": "Er is geen versie voor iPhone of iPad.",
+  "star_button": "Geef een ster op GitHub",
+  "app_languages": "De app is in het Engels en Frans."
  },
  "zh": {
   "name": "简体中文",
@@ -395,27 +503,28 @@
   "description": "免费开源的应用，可用安卓手机或电脑通过 Wi-Fi 控制 NAD C 338 功放：音量、音源、待机。无广告，无需账号。",
   "headline": "NAD C 338 的前面板，就在您的手机和电脑上",
   "intro": "<strong>Remote for NAD C 338</strong> 是一款免费应用，支持安卓、Windows、Mac 和 Linux，通过家庭网络控制功放。",
-  "download": "下载安卓版",
-  "download_note": "已签名的 APK，支持 Android 8 及以上版本。免费、无广告、无需账号、无跟踪。",
-  "demo": "转动旋钮试试看。这只是演示，并未连接任何功放。",
-  "finish": "外观",
-  "finishes": [
-   "石墨灰",
-   "纯黑",
-   "浅色"
-  ],
   "features_title": "功能",
   "features": [
-   "开关机、音量、静音、Bass EQ 以及 C 338 的全部音源",
-   "自动在网络中查找功放",
-   "音量上限，避免误触导致音量过大",
-   "可用手机音量键控制功放，也可设置为熄屏时仍然有效",
-   "在电脑上：在音量旋钮上滚动鼠标滚轮，用上下方向键调节音量，按 M 键静音",
-   "支持手机和平板、竖屏和横屏；应用界面目前只有英文和法文"
+   [
+    "完整的前面板",
+    "开关机、音量、静音、Bass EQ 以及 C 338 的全部音源。"
+   ],
+   [
+    "自动查找功放",
+    "在家庭网络中自动搜索，无需任何设置。"
+   ],
+   [
+    "音量上限",
+    "避免误触导致音量过大。"
+   ],
+   [
+    "实体按键与滚轮",
+    "手机音量键，或电脑上的鼠标滚轮和键盘。"
+   ]
   ],
   "screens": [
+   "电脑上的窗口，浅色外观",
    "每个音源一个按钮的遥控界面",
-   "浅色外观",
    "设置"
   ],
   "amp_title": "支持我的功放吗？",
@@ -428,8 +537,6 @@
    "也可以通过地址手动添加功放。"
   ],
   "star_title": "喜欢这款应用吗？",
-  "star": "本应用免费且无广告。如果它对您有帮助，欢迎<a>在 GitHub 上点一颗星</a>，让更多人找到它。只需一个免费的 GitHub 账号。",
-  "source_title": "开源",
   "license": "GPL-3.0 许可证。",
   "source_links": [
    "源代码",
@@ -437,21 +544,40 @@
    "问题与反馈"
   ],
   "legal": "非官方应用，与 NAD Electronics 或 Lenbrook 无任何关联。“NAD”是其商标，此处仅用于说明本应用适用的功放。",
-  "download_computer": "下载电脑版",
-  "computer_title": "在电脑上使用",
-  "computer": [
+  "systems": [
    [
+    "安卓",
+    "Android 8 及以上版本，手机和平板",
+    "打开下载的文件。系统会询问是否允许浏览器安装应用：请允许，然后点按<b>安装</b>。"
+   ],
+   [
+    "Windows",
     "Windows 10 或 11",
     "应用没有付费证书，首次运行时 Windows 可能会显示警告：请选择<b>更多信息</b>，然后选择<b>仍要运行</b>。在部分 Windows 11 电脑上，“智能应用控制”会完全阻止该应用。"
    ],
    [
-    "搭载 Apple 芯片的 Mac，macOS 13 或更高版本",
-    "先打开一次应用，然后在“系统设置”&gt;“隐私与安全性”中选择<b>仍要打开</b>，并允许访问本地网络。尚未连接功放实测。"
+    "Mac",
+    "Apple 芯片，macOS 13 或更高版本",
+    "先打开一次应用，然后在“系统设置”&gt;“隐私与安全性”中选择<b>仍要打开</b>，并允许访问本地网络。"
    ],
    [
-    "64 位 Linux",
-    "Debian、Ubuntu 和 Mint 请用 .deb，其他发行版请用 .tar.gz。尚未连接功放实测。"
+    "Linux",
+    "64 位。Debian、Ubuntu 和 Mint 请用 .deb，其他发行版请用 .tar.gz。",
+    ""
    ]
-  ]
+  ],
+  "get": "下载 {} 版",
+  "other": "其他设备",
+  "note": "免费、无广告、无需账号、无跟踪。",
+  "nav": [
+   "下载",
+   "帮助"
+  ],
+  "download_title": "下载",
+  "steps": "首次打开",
+  "untested": "尚未连接功放实测。",
+  "no_ios": "没有 iPhone 或 iPad 版本。",
+  "star_button": "在 GitHub 上点一颗星",
+  "app_languages": "应用界面目前只有英文和法文。"
  }
 }
